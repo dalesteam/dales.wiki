@@ -35,7 +35,7 @@ Use [brew](https://brew.sh/) to install the dependencies.
 
 ## Lisa
 See the [users guide](https://userinfo.surfsara.nl/systems/lisa/user-guide/).
-### compilation
+### Compilation
 ```
 # -- load modules both for compilation and run script --
 # eb is the EasyBuild system.
@@ -62,6 +62,7 @@ make
 
 module load eb
 module load foss/2017b
+module load netcdf/gnu/4.2.1-gf4.7a
 
 # Path to the Dales program
 DALES=~/dales/build2/src/dales.exe
