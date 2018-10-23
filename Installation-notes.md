@@ -29,6 +29,17 @@ run once in every new terminal (unless added to the shell initialization files).
 ## MacOS
 Use [brew](https://brew.sh/) to install the dependencies.
 
+## Raspberry Pi / Raspbian
+
+Install dependencies with the following command, then compile as usual.
+```
+sudo aptitude install libnetcdf-dev mpich gfortran
+```
+
+Note: -march=native does not work on ARM with gfortran 4.9, which comes with the old Debian Jessie. In the new release it is supposed to work.
+
+Performance: 32 us / (grid point * time step) single core, 46 us / (grid point * time step) with 4 cores on a Raspberry Pi 3B. 60 s Bomex. Compiled with -O3, gfortran 4.9.
+
 
 
 # Specific machines / clusters
