@@ -33,13 +33,14 @@ Use [brew](https://brew.sh/) to install the dependencies.
 
 Install dependencies with the following command, then compile as usual.
 ```
-sudo aptitude install libnetcdf-dev mpich gfortran
+sudo aptitude install libnetcdf-dev mpich gfortran make cmake
 ```
 
 Note: -march=native does not work on ARM with gfortran 4.9, which comes with the old Debian Jessie. In the new release it is supposed to work.
 
 Performance: 32 us / (grid point * time step) single core, 46 us / (grid point * time step) with 4 cores on a Raspberry Pi 3B. 60 s Bomex. Compiled with -O3, gfortran 4.9.
 
+With -Ofast: 25 us / (grid point * step) 
 
 
 # Specific machines / clusters
