@@ -1,4 +1,4 @@
-## Enabling output
+# Enabling output
 
 To save cross sections or 3D fields the following settings are needed in the namelist file for Dales. Output is saved in netCDF format by default. 
 
@@ -18,7 +18,7 @@ dtav        = 60
 /
 ```
 
-## Space saving and enabling compression
+# Space savings and enabling compression
 
 The upcoming Dales 4.2 enables compressed netCDF files, by switching to the netCDF4 format.
 The space saving is great, especially for the ql and qr which contains many 0s.
@@ -36,14 +36,14 @@ To save space, consider turning off output of all fields which are not needed. F
 * add synchronization calls
 * make it possible to select which fields are saved
 
-## Viewing the output
+# Viewing the output
 
 * ncview - oldfashioned but quick
 * panoply
 * paraview - 3D views possible
 
 
-## Merging output
+# Merging output
 When Dales is run in parallel with MPI, each worker creates its own set of netCDF files. The following methods can be used to merge the pieces into single large files.
 
 ### dalesview/merge_grids.py
