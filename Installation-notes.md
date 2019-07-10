@@ -29,7 +29,7 @@ run once in every new terminal (unless added to the shell initialization files).
 ## MacOS
 Use [brew](https://brew.sh/) to install the dependencies.
 
-## Raspberry Pi / Raspbian
+## Raspberry Pi 3B / Raspbian
 
 Install dependencies with the following command, then compile as usual.
 ```
@@ -42,6 +42,23 @@ Performance: 32 us / (grid point * time step) single core, 46 us / (grid point *
 
 With -Ofast: 25 us / (grid point * step) 
 
+## Raspberry Pi 4B / Raspbian 10 (Buster)
+
+```
+sudo apt install libnetcdf-dev libnetcdff-dev openmpi-bin gfortran make cmake
+git clone https://github.com/dalesteam/dales.git
+cd dales
+mkdir build
+export SYST=gnu-fast
+cd build
+cmake ..
+make
+```
+
+Notes:
+
+* with mpich instead of OpenMPI, DALES crashes in INIT_MPI.
+* gcc and gfortran shipped is version 8.3.0. `-march=native` and thus `SYST=gnu-fast` now works.
 
 # Specific machines / clusters
 
