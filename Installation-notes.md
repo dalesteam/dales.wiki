@@ -17,6 +17,7 @@ General requirements for installing Dales:
 sudo dnf install gcc-gfortran cmake netcdf-fortran-devel openmpi-devel
 module load mpi/openmpi
 
+git clone https://github.com/dalesteam/dales.git
 cd dales
 mkdir build
 cd build
@@ -28,6 +29,29 @@ run once in every new terminal (unless added to the shell initialization files).
 
 ## MacOS
 Use [brew](https://brew.sh/) to install the dependencies.
+
+```
+# first install homebrew
+
+brew install gcc make cmake open-mpi netcdf git 
+# NOTE - Not tested
+# TODO - test and check which Fortran compiler mpif90 actually uses
+
+git clone https://github.com/dalesteam/dales.git
+cd dales
+mkdir build
+export SYST=gnu-fast
+cd build
+cmake ..
+make
+```
+The DALES executable is now at `dales/build/src/dales4`
+
+Other useful programs:
+```
+# ncview for viewing netCDF files
+brew install ncview   
+```
 
 ## Raspberry Pi 3B / Raspbian
 
@@ -64,14 +88,18 @@ Notes:
 
 ## Lisa
 See the [users guide](https://userinfo.surfsara.nl/systems/lisa/user-guide/).
+
+Warning: don't use the 2018b module set - OpenMPI version 3.1.1 which is included there has been
+found to cause crashes. See [[Quirks]]. The module set below is working.
+
 ### Compilation
 ```
 # -- load modules both for compilation and run script --
-# eb is the EasyBuild system.
-# the foss module is for gnu compilers and mpi
-module load eb
+module load pre2019
 module load foss/2017b
-module load netcdf/gnu/4.2.1-gf4.7a
+module load netCDF-Fortran/4.4.4-foss-2017b
+module load cmake
+
 
 # -- compile --
 export SYST=gnu-fast  
