@@ -8,8 +8,8 @@ General requirements for installing Dales:
 * a Fortran compiler, e.g. gfortran
 * cmake
 * make
-* doxygen, dot, latex (optional)
-
+* doxygen, dot, latex (optional, for building the documentation)
+* [HYPRE library](https://github.com/hypre-space/hypre) (optional, for iterative Poisson solver)
 
 # Specific instructions per operating system
 ## Fedora
@@ -34,8 +34,7 @@ Use [brew](https://brew.sh/) to install the dependencies.
 # first install homebrew
 
 brew install gcc make cmake open-mpi netcdf git 
-# NOTE - Not tested
-# TODO - test and check which Fortran compiler mpif90 actually uses
+# TODO - check which Fortran compiler mpif90 actually uses
 
 git clone https://github.com/dalesteam/dales.git
 cd dales
