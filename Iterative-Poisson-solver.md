@@ -1,0 +1,35 @@
+DALES 4.3 introduces experimental support for solving the Poisson equation with iterative methods from the [HYPRE library](https://github.com/hypre-space/hypre). In general, the traditional FFT solver (default) is faster on a single or a few cores, but the iterative methods may scale better.
+
+## Compiling DALES with HYPRE
+
+To use HYPRE, supply the parameter USE_HYPRE=True to cmake before compiling.
+The location of the library can be supplied with the parameter HYPRE_LIB, if it is not found automatically.
+```
+cmake .. -DUSE_HYPRE=True -DHYPRE_LIB=/usr/lib64/openmpi/lib/libHYPRE.so
+```
+
+## Example settings
+
+An example for using an iterative solver. This can be tried on for example the Bomex case, by appending
+the following to namoptions.001.
+```
+&SOLVER
+solver_id = 2
+precond = 2
+n_pre = 2
+n_post = 2
+tolerance = 1E-13
+/
+```
+This uses the [PFMG solver](https://hypre.readthedocs.io/en/latest/solvers-smg-pfmg.html#pfmg) with
+red-black Gauss-Seidel preconditioner.
+
+## On the iterative methods
+from the [HYPRE documentation](https://hypre.readthedocs.io/en/latest/)
+
+* "SMG is a particularly robust method."
+* "PFMG is not as robust as SMG, but is much more efficient per V-cycle"
+
+## Notes
+
+Compiling the DALES with HYPRE the library does not seem to work on OSX (segmentation fault on the first call to HYPRE, seems related to dynamic linking of the library. HYPRE was installed with brew. - FJ Jan. 2020).
