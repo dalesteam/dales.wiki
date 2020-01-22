@@ -1,4 +1,4 @@
-Welcome to the dales wiki!
+Welcome to the DALES wiki!
 
 [[Installation notes]]
 
