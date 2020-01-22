@@ -16,3 +16,8 @@ this is annoying because the syntax and support for this differs between Fortran
 
 ## Wrong wallclock time measurement
 Some OpenMPI versions report an incorrect wallclock time - not taking CPU frequency variations into account.
+
+## ifort: command line remark #10148: option '-i_dynamic' not supported
+Cmake before version 3.0 is not compatible with the Intel Fortran compiler - it adds an obsolete flag -i_dynamic.
+Using a newer cmake solves this issue.
+
