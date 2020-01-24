@@ -23,6 +23,11 @@ tolerance = 1E-13
 ```
 This uses the [PFMG solver](https://hypre.readthedocs.io/en/latest/solvers-smg-pfmg.html#pfmg) with
 red-black Gauss-Seidel preconditioner.
+With a larger value for the tolerance, the iterative method requires fewer iterations
+and thus less time to converge, at the cost of a less accurate solution. Trial runs
+are required to determine an acceptable level of accuracy. One measure of the
+solver accuracy is the divergence value in the diagnostic output from the model - ideally
+the velocity field should have zero divergence.
 
 ## On the iterative methods
 from the [HYPRE documentation](https://hypre.readthedocs.io/en/latest/)
