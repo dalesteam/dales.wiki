@@ -257,3 +257,28 @@ several of these jobs in sequence using
     runtime = 
     /
     ```
+
+## Eagle cluster - Polish national grid
+
+Tested 6.2.2020.
+On Eagle, compilation must be done in an interactive job, since the module system does not work on the login node. The module netcdf/4.4.1.1_impi-5.0.3_icc-15.0.3 provides a consistent set of netCDF with Fortran bindings.
+A more recent cmake than the default is also required.
+
+```
+# start interactive job
+srun --pty -N1 --ntasks-per-node=1  -p fast  -t 60 /bin/bash
+
+git clone https://github.com/dalesteam/dales
+# git checkout to4.3_Fredrik  # optionally check out another branch
+cd dales
+mkdir build
+cd build
+
+export SYST=lisa-intel
+export MODULEPATH=/home/plgrid-groups/plggvecma/.qcg-modules:$MODULEPATH
+module load vecma/common/cmake
+module load netcdf/4.4.1.1_impi-5.0.3_icc-15.0.3
+cmake ..
+
+make -j 4
+```
