@@ -269,8 +269,8 @@ A more recent cmake than the default is also required.
 srun --pty -N1 --ntasks-per-node=1  -p fast  -t 60 /bin/bash
 
 git clone https://github.com/dalesteam/dales
-# git checkout to4.3_Fredrik  # optionally check out another branch
 cd dales
+# git checkout to4.3_Fredrik  # optionally check out another branch
 mkdir build
 cd build
 
