@@ -21,3 +21,15 @@ Some OpenMPI versions report an incorrect wallclock time - not taking CPU freque
 Cmake before version 3.0 is not compatible with the Intel Fortran compiler - it adds an obsolete flag -i_dynamic.
 Using a newer cmake solves this issue.
 
+## Odd domain size and Poisson solver
+
+The FFT Poisson solver may not be correct if the domain size is odd.
+With odd sizes, there is a different element ordering in the output of the FFT,
+and the code seems to not take this into account.
+Test on the rico case, divergence diagnostics:
+divmax, divtot =    7.31E-10   1.60E-11 (rico, 145x144)
+divmax, divtot =    3.70E-17   2.28E-11 (rico, 144x144)
+
+divmax for odd sizes is significantly larger, which is a sign that the solution is less accurate.
+For now, odd domain sizes are not recommended. For future alternative Poisson solvers,
+we will aim to handle odd sizes correctly, rather than reproducing the current behavior.
