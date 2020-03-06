@@ -29,10 +29,10 @@ Benchmark cases are provided in dales/cases/benchmark/ .
 For this project, we propose focusing on the following benchmarks:
 
 ```
-             small      large       notes
+             small      large      notes
 rico       144x144   1728x672      light physics
 ruisdael     96x96   1728x672      heavier physics - more computation per grid point
-(GOAMAZON14  36x36     -           atmospheric chemistry enabled  - much more computation per grid point )
+GOAMAZON14   36x36       -         atmospheric chemistry enabled  - much more computation per grid point
 ```
 consider the benchmark cases themselves to be a beta version at this point,
 if problems are found in them they may change. 
@@ -46,7 +46,6 @@ the MPI communication. The rico large variant scales well up to at least 144 cor
 
 The GOAMAZON14 case has atmospheric chemistry enabled, which adds a large amount of calculations
 per grid point. Profiling it is interesting, but we should discuss before investing effort in optimizing it.
-The case may not run at all at the moment, profiling it may have to wait until later.
 
 The cases have generally been set up to run for a few minutes of wall-clock time.
 This can be adjusted with the variable runtime, in the namelist &RUN.
