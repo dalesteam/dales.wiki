@@ -23,8 +23,8 @@ Please let us know where the documentation is insufficient or wrong.
 Benchmark cases
 ---------------
 
-Benchmark cases are provided in dales/cases/benchmark/ .
-
+Benchmark cases are provided in dales/cases/benchmark/ . 
+See the file README.md in this directory for details of the cases.
 
 For this project, we propose focusing on the following benchmarks:
 
@@ -76,3 +76,17 @@ I have not tested the impact of this rigorously.
 
 Limited testing with AVX2 instructions enabled showed that the optimal configuration shift towards
 even smaller nprocx, probably because AVX2 benefits from longer vectors.
+
+Running
+-------
+
+DALES expects to find its input files in the current directory.
+
+See cases/benchmark/README.md for instructions for obtaining the files rrtmg_{lw,sw}.nc which are required
+when using the RRTMG radiation module.
+
+
+```
+cd work-directory
+mpiexec -n <Nproc> /path/to/dales namoptions.001
+```
