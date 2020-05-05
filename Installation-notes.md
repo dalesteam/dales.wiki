@@ -346,3 +346,32 @@ cmake ..
 
 make -j 4
 ```
+
+## TU Delft VR Lab system
+
+Tested in May 2020.
+
+### Compile
+
+```
+git clone https://github.com/dalesteam/dales                                                             
+module load hdf5/gcc5/1.10.1                                                                             
+module load netcdf/gcc5                                                                                  
+module load netcdf-fortran/gcc5/4.4.4                                                                    
+module load openmpi/gcc5/3.0.0                                                                           
+export SYST=gnu-fast                                                                                     
+                                                                                                         
+cd dales                                                                                                 
+# git checkout to4.3  # optionally check out a branch                                                                                       
+mkdir build                                                                                              
+cd build                                                                                                 
+cmake ..                                                                                                 
+make                                                                                                     
+```
+      
+### Run it:
+```
+# load the same modules
+# cd to the case directory
+~/dales/build/src/dales4 namoptions.001 
+```
