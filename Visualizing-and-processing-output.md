@@ -33,7 +33,7 @@ To work around these:
 To save space, consider turning off output of all fields which are not needed. Fielddump saves many fields by default. For cloud visualization, only ql and possibly qr are needed. 
 
 ### Dales feature wishlist
-* add synchronization calls
+* add synchronization calls (added in 4.3, enabled with lsync = .true.)
 * make it possible to select which fields are saved
 
 # Viewing the output
@@ -48,25 +48,54 @@ When Dales is run in parallel with MPI, each worker creates its own set of netCD
 
 ### dalesview/merge_grids.py
 Convenient, possibly slow for large, compressed 3D data.
+Currently only works with Python 2.
 
 [Dalesview on GitHub](https://github.com/CloudResolvingClimateModeling/dalesview)
 
+#### Dalesview on Cartesius
+
+Module set tested May 2020.
+```
+module load pre2019
+module load nco/intel/4.6.0
+module load netcdf4-python/1.2.9-intel-2016b-Python-2.7.12
+```
+
+
 ### CDO
-Fast but doesn't work with cross sections (or any variables on the velocity grids ?)
+
+Fast but doesn't work with variables on different grids at once, e.g. velocity variables and temperature.
+A solution is to merge a single variable at a time.
+
+Needs CDO version  >= 1.8 to avoid problem in collgrid - `cdo collgrid (Abort): Variable name 4 not found!`
+
+#### CDO on Cartesius
+```
+module load 2019
+module load CDO/1.9.5-intel-2018b
+```
+
 ```
 NX=`ls surf_xy.x*y000.001.nc | wc -l` 
-cdo -P 2 -f nc4 -z zip_6 -r -O collgrid,$NX `ls fielddump.*.001.nc | sort -t . -k 3` 3d.nc
-cdo -P 2 -f nc4 -z zip_6 -r -O collgrid,$NX `ls surf_xy*.nc | sort -t y -k 3` surf.nc
+cdo -f nc4 -z zip_6 -r -O collgrid,$NX `ls fielddump.*.001.nc | sort -t . -k 3` 3d.nc
+
+# can specify a single variable to merge:
+cdo -f nc4 -z zip_6 -r -O collgrid,$NX,thlxy `ls crossxy.0001.*.nc | sort -t y -k 3` merged-crossxy-thl.nc
+cdo -f nc4 -z zip_6 -r -O collgrid,$NX,twp `ls cape.*.nc | sort -t y -k 2` merged-cape-twp.nc
 ```
 The first line determines the number of tiles in X. The sort commands sort the input files in the right order, 
-so the tiles are adjacent in X.
+so that consecutive tiles are adjacent in X.
+
+One can add the flag -P <n> to use n threads, which may be faster but sometimes leads to crashes in
+the NetCDF or HDF libraries.
 
 ### Merging scripts bundled with Dales
 
-Change unlimited dimension, concatenate, change dimension.
+[dales/utils/](https://github.com/dalesteam/dales/tree/master/utils)
+
+Change unlimited dimension of the netCDF, concatenate, change dimension.
 These scripts still merge only in one direction, they are from the time before 2D MPI parallelization. Probably they can be adapted.
 
-[dales/utils/](https://github.com/dalesteam/dales/tree/master/utils)
 
 ### Paraview
 Don't merge - load all tiles in paraview. Note that paraview may show a gap between the tiles. This gap goes away if you switch to point rendering.
