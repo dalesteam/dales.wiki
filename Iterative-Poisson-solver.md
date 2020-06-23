@@ -38,3 +38,16 @@ from the [HYPRE documentation](https://hypre.readthedocs.io/en/latest/)
 ## Notes
 
 Compiling the DALES with HYPRE the library does not seem to work on OSX (segmentation fault on the first call to HYPRE, seems related to dynamic linking of the library. HYPRE was installed with brew. - FJ Jan. 2020).
+
+## FFTW-based Poisson solver
+
+Another optional Poisson solver uses the FFTW library.
+To use it, compile DALES with FFTW:
+```
+cmake .. -DUSE_FFTW=True 
+```
+Optionally include `-DFFTW_LIB=path-to-libfftw3.so` to specify the library location, if not found automatically.
+
+&SOLVER
+solver_id = 100
+/
