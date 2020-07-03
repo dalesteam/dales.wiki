@@ -1,4 +1,5 @@
-DALES 4.3 introduces experimental support for solving the Poisson equation with iterative methods from the [HYPRE library](https://github.com/hypre-space/hypre). In general, the traditional FFT solver (default) is faster on a single or a few cores, but the iterative methods may scale better.
+DALES 4.3 introduces experimental support for solving the Poisson equation with iterative methods from the [HYPRE library](https://github.com/hypre-space/hypre). In general, the traditional FFT solver (default) is faster on a single or a few cores, but the iterative methods may scale better. Version 4.3 also adds the option to use the FFTW library.
+
 
 ## Compiling DALES with HYPRE
 
@@ -47,7 +48,9 @@ To use it, compile DALES with FFTW:
 cmake .. -DUSE_FFTW=True 
 ```
 Optionally include `-DFFTW_LIB=path-to-libfftw3.so` to specify the library location, if not found automatically.
-
+To use the FFTW solver, add the following to the namelist:
+```
 &SOLVER
 solver_id = 100
 /
+```
