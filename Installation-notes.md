@@ -90,7 +90,7 @@ Notes:
 see [Cartesius description](https://userinfo.surfsara.nl/systems/cartesius/description)
 and [Batch usage instructions](https://userinfo.surfsara.nl/systems/cartesius/usage/batch-usage).
 
-### Compilation
+### Compilation - GNU Fortran
 ```
 git clone https://github.com/dalesteam/dales
 cd dales/
@@ -118,6 +118,32 @@ To compile with the optional HYPRE library, add/substitute the following:
 module load Hypre/2.14.0-foss-2018b
 cmake .. -DUSE_HYPRE=True -DHYPRE_LIB=/sw/arch/RedHatEnterpriseServer7/EB_production/2019/software/Hypre/2.14.0-foss-2018b/lib/libHYPRE.a
 ```
+
+### Compilation - Intel Fortran
+```
+git clone https://github.com/dalesteam/dales
+cd dales/
+# git checkout to4.3_Fredrik
+
+mkdir build
+cd build
+
+export SYST=lisa-intel
+
+module load 2019
+module load CMake
+module load intel/2018b
+module load module load netCDF-Fortran/4.4.4-intel-2018b
+module load FFTW/3.3.8-intel-2018b    # optional
+module load Hypre/2.14.0-intel-2018b  # optional
+
+
+cmake ..
+# todo: add optional FFTW and HYPRE flags
+
+make VERBOSE=1 -j 4
+```
+
 
 ### Job script
 ```
