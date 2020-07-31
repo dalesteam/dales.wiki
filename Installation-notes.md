@@ -133,7 +133,7 @@ export SYST=lisa-intel
 module load 2019
 module load CMake
 module load intel/2018b
-module load module load netCDF-Fortran/4.4.4-intel-2018b
+module load netCDF-Fortran/4.4.4-intel-2018b
 module load FFTW/3.3.8-intel-2018b    # optional
 module load Hypre/2.14.0-intel-2018b  # optional
 
