@@ -1,6 +1,25 @@
 
 A collection of problems or unexpected behaviour. Pure bugs in DALES should be filed as github issues instead.
 
+## Internal compiler error with ifort 19.0.5.281 20190815
+30.7.2020, FJ. On SuperMUC, when compiling with SYST=lisa-intel.
+Compiling modheterostats.f90 causes an internal compiler error.
+Changing `-O3` to `-O2` allows the compilation to finish.
+```
+/lrz/sys/intel/impi2019u6/impi/2019.6.154/intel64/bin/mpiifort \
+-I/dss/dsshome1/lrz/sys/spack/release/19.2/opt/x86_avx512/netcdf-fortran/4.4.4-intel-ryxkupm/include \
+-r8 -ftz -extend_source -g -traceback -O3 -xHost -module program_modules   \
+-c /dss/dsshome1/0F/di67mow/dales/src/modheterostats.f90 -o CMakeFiles/dales4.dir/modheterostats.f90.o
+
+20000_28030
+
+
+catastrophic error: **Internal compiler error: internal abort** Please report 
+this error along with the circumstances in which it occurred in a Software Problem Report.  
+Note: File and line given may not be explicit cause of this error.
+compilation aborted for /dss/dsshome1/0F/di67mow/dales/src/modheterostats.f90 (code 1)
+```
+
 ## Crash with OpenMPI 3.1.1
 On Lisa, runs with 16 cores on one node frequently crashed when compiled with the foss/2018b module set.
 This seems to be a bug in OpenMPI. With OpenMPI 3.1.3 the problem disappeared. The crash usually happened in `transpose_b` or `transpose_binv` in modpois.
