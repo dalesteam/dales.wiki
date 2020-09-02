@@ -90,3 +90,15 @@ when using the RRTMG radiation module.
 cd work-directory
 mpiexec -n <Nproc> /path/to/dales namoptions.001
 ```
+
+Profiling
+---------
+
+![Dales profiles](images/dales_function_profiles.png)
+
+Profiling on Cartesius (version 4.2.1-108-gda3b78-dirty) by Jisk.
+Both cases simulated 3000 s. For both rico and ruisdael, the Poisson solver is at the top of the profile.
+Rico uses bulk microphysics, which takes a larger fraction of the total time than simpleice2 in Ruisdael.
+Radiation in ruisdael takes a surprisingly small fraction of the total time.
+Ruisdael spends more time in boundary, possibly because it uses higher-order advection schemes and thus has more ghost cells to exchange.
+
