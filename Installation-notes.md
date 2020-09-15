@@ -38,6 +38,7 @@ brew install gcc make cmake open-mpi netcdf git
 
 git clone https://github.com/dalesteam/dales.git
 cd dales
+git checkout 4.3-rc.1
 mkdir build
 export SYST=gnu-fast
 cd build
@@ -45,6 +46,8 @@ cmake ..
 make
 ```
 The DALES executable is now at `dales/build/src/dales4`
+Note that brew by default installs gfortran10, which does not work directly with DALES versions older than 4.3 (one needs to add -std=legacy to the compiler options).
+
 
 Other useful programs:
 ```
