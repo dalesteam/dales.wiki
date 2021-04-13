@@ -54,6 +54,21 @@ Other useful programs:
 # ncview for viewing netCDF files
 brew install ncview   
 ```
+## Ubuntu  (also Ubuntu running in WSL on Windows)
+```
+sudo apt install git cmake gfortran netcdf-dev libnetcdf-dev libnetcdff-dev libopenmpi-dev libhypre-dev fftw-dev
+# not fully tested, please report if package names are wrong
+
+git clone https://github.com/dalesteam/dales.git
+cd dales
+mkdir build
+export SYST=gnu-fast
+cd build
+cmake ..
+make -j 4
+```
+
+
 
 ## Raspberry Pi 3B / Raspbian
 
