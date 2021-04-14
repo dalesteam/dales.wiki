@@ -48,13 +48,13 @@ When Dales is run in parallel with MPI, each worker creates its own set of netCD
 
 ### dalesview/merge_grids.py
 Convenient, possibly slow for large, compressed 3D data.
-Currently only works with Python 2.
+Works with Python 2 or 3. For troubleshooting run without parallelizing (-j 1) because the threading hides error messages.
 
 [Dalesview on GitHub](https://github.com/CloudResolvingClimateModeling/dalesview)
 
 #### Dalesview on Cartesius
 
-Module set tested May 2020.
+Module set, tested May 2020.
 ```
 module load pre2019
 module load nco/intel/4.6.0
