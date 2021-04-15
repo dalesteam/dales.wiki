@@ -10,6 +10,7 @@ General requirements for installing Dales:
 * make
 * doxygen, dot, latex (optional, for building the documentation)
 * [HYPRE library](https://github.com/hypre-space/hypre) (optional, for iterative Poisson solver)
+* [FFTW library](http://www.fftw.org/) (optional, for higher performance)
 
 # Specific instructions per operating system
 ## Fedora
