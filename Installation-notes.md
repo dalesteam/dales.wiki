@@ -56,8 +56,8 @@ brew install ncview
 ```
 ## Ubuntu  (also Ubuntu running in WSL on Windows)
 ```
-sudo apt install git cmake gfortran netcdf-dev libnetcdf-dev libnetcdff-dev libopenmpi-dev libhypre-dev fftw-dev
-# not fully tested, please report if package names are wrong
+sudo apt install git cmake gfortran netcdf-bin libnetcdf-dev libnetcdff-dev libopenmpi-dev libhypre-dev fftw-dev
+# netcdf-bin is included for the ncdump tool, not directly needed
 
 git clone https://github.com/dalesteam/dales.git
 cd dales
