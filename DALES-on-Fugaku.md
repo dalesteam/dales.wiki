@@ -4,6 +4,14 @@
 
 Branch to4.4_fredrik contains a few fixes needed on Fugaku, in particular the compiler settings for cmake.
 
+## Quirks
+
+The amount of ram per core is rather small, ~600 MB.
+NetCDF4 seems to require a lot of memory, there is an option in the namelist to switch to NetCDF3, `lclassic = .true.`
+It's probably better to turn off netCDF synchronization, to reduce the amount of disk IO - don't set `lsync = .true.`.
+
+
+
 ## Spack setup (one-time)
 
 On Fugaku the spack package system is used to manage modules and libraries. We need it for fftw, netcdf and perhaps HYPRE. Currently the system-wide spack installation points to an older language  environment `tcsds-1.2.29`, which doesn't work well with DALES due to MPI problems.
