@@ -44,5 +44,103 @@ cd build
 cmake ../dales -DUSE_FFTW=True
 make -j 4 2>&1 | tee compilation-log.txt
 ```
+There is a compilation script for a local spack environment in the dales-tester repository:
+https://github.com/fjansson/dales-tester/blob/master/compile-fugaku-localspack.sh
+
+## Running
+
+For better file system performance, one should access files through the layered file system LLIO.
+In practice, for any path that starts with `/vol0004/...` use `/vol0004_cache/...`. This only works on the compute nodes. DALES writes output files in the current directory, so the job script should cd to `/vol0004_cache/...` before launching DALES.
+
+Sample run script, where NX,NY,the number of nodes and the git commit tag of the dales binary can be specified on submission. If restart files exist in the job directory, they are used for a restart.
+
+```
+#!/bin/sh
+#PJM -L "node=2"
+#PJM -L "rscunit=rscunit_ft01"
+#PJM -L "rscgrp=small"
+#PJM -L "elapse=72:00:00"
+#PJM --mpi max-proc-per-node=48
+#PJM --llio cn-cache-size=1Gi # default = 128Mb
+#PJM --llio sio-read-cache=on
+#PJM -s
+
+# submit as
+# pjsub -x "TAG=c8cf1,NX=6,NY=8"  -L "node=1"  dales-fftw-fugaku.job
+
+# defaults:                                                                                  
+#NX=8  NY=12   TAG=78364  2 nodes
+
+# do not create empty stdout/stderr files
+export PLE_MPI_STD_EMPTYFILE=off
+
+# load local spack environment
+. ~/spack/share/spack/setup-env.sh
+spack load netcdf-fortran%fj
+spack load fftw%fj
+
+if [ -z "$TAG" ]
+then
+    TAG=78364
+fi
+
+if [ -z "$NX" ]
+then
+    NX=8
+fi
+
+if [ -z "$NY" ]
+then
+    NY=12
+fi
+
+
+SYST=FX-Fujitsu
+NAMOPTIONS=namoptions.001
+
+NTOT=$(($NX*NY))
+
+DALES=/vol0004_cache/your-home-directory/dales-tester/build-$TAG-$SYST/src/dales4
+# note use full path here, starting with /vol0004_cache/
+
+llio_transfer ${DALES} 
+# distribute the binary to the compute nodes
+# not required but might help performance when using many nodes
+# the spack shared libraries are still accessed through /vol_0004/...
+
+
+WORK=`pwd -P | sed 's/vol[0-9]*/&_cache/'`
+# get current directory, resolving symlinks. E.g. /vol0004/hp120279/u00892/runs/             
+# use sed to edit volXXXX to colXXXX_cache                            
+cd $WORK
+
+# make symlinks for RRTMG
+ln -s ../../rrtmg_lw.nc ./
+ln -s ../../rrtmg_sw.nc ./
+ln -s ../../backrad.inp.001.nc ./
+
+# edit nprocx, nprocy in namelist                                                            
+sed -i -r "s/nprocx.*=.*/nprocx = $NX/;s/nprocy.*=.*/nprocy = $NY/" $NAMOPTIONS
+
+# do a restart if files for that exist                                                     
+if [ -f "initdlatestmx000y000.001" ]
+then
+    # edit lwarmstart to true                                                                
+    sed -i -r "s/lwarmstart.*=.*/lwarmstart =  .true./" $NAMOPTIONS
+    # edit startfile                                                                         
+    sed -i -r "s/startfile.*=.*/startfile = \"initdlatestmx000y000.001\"/" $NAMOPTIONS
+fi
+
+
+echo SYST $SYST
+echo DALES $DALES
+echo WORK $WORK
+echo NTOT $NTOT
+echo NX,NY $NX,$NY
+
+mpiexec -n $NTOT $DALES $NAMOPTIONS
+
+```
+
 
 
