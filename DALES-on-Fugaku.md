@@ -142,5 +142,41 @@ mpiexec -n $NTOT $DALES $NAMOPTIONS
 
 ```
 
+## Postprocessing and merging NetCDF tiles
 
+Fugaku contains some post-processing nodes with x86 CPUs and more memory than the compute nodes. 
+https://www.fugaku.r-ccs.riken.jp/doc_root/en/user_guides/pps-slurm-1.1/
+These nodes use the slurm queue system. 
+
+merge_grids.py from https://github.com/CloudResolvingClimateModeling/dalesview can be used on the post-processing nodes.
+
+Sample job script. 
+```
+#!/bin/bash                                                                                  
+#SBATCH -p ppmq     # Specify a queue
+#SBATCH -N 1        # Specify the number of allocated nodes
+#SBATCH -J merge    # Specify job name
+
+# merge script for the post-processing queue
+
+. /vol0004/apps/oss/spack/share/spack/setup-env.sh
+spack load py-pip%gcc
+
+# Setup, on login node:
+# spack load py-pip%gcc
+# pip install --user netCDF4
+
+for d in Run_76 Run_77 Run_81 ; do
+    pushd runs/$d
+    /usr/bin/time --format='(%e s   %M kB)' ~/dalesview/merge_grids.py -j 1 --cross &
+    /usr/bin/time --format='(%e s   %M kB)' ~/dalesview/merge_grids.py -j 1 --fielddump &
+    wait
+    popd
+done
+```
+
+### To do
+* copy the files to the node's local storage before merging. Use /tmp/ ?
+* how many merge jobs can be run at once?
+* consider using cdo again.
 
