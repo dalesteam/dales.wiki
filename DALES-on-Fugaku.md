@@ -27,6 +27,7 @@ Follow the steps, with these modifications:
 Submit an interactive job and install the spack modules
 ```
 pjsub --interact -L "node=1" -L "rscgrp=int" -L "elapse=4:00:00" --sparam wait-time=900 --mpi max-proc-per-node=48
+. ~/spack/share/spack/setup-env.sh
 spack install fftw openmp=True
 spack install netcdf-fortran
 ```
