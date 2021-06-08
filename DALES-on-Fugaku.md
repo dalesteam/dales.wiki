@@ -185,11 +185,14 @@ done
 
 ## Merging with CDO
 
+Merging with cdo is much faster than with the Python script.
+
 Install cdo. Set up a local spack as above.
 ```
 . ~/spack/share/spack/setup-env.sh
 spack install cdo
 ```
+So far tested on the login node only, expect it to work on the post-processing nodes too.
 
 Use cdo:
 ```
@@ -201,11 +204,24 @@ CDO requires that the time dimension has units in the form `seconds since 2020-0
 DALES by default only gives the unit `s`, and then CDO outputs nonsense time values.
 A simple fix is to add `xyear = 2020` in the `&DOMAIN` namelist - if both xyear and xday are present a proper time unit is written in the netCDF. (There seems to be an off-by-one bug in the date output. Day-of-year starts at 1 for the first day of the year.)
 
+```
+NX=`ls surf_xy.x*y000.001.nc | wc -l`  # find number of tiles in X direction.
+cdo -f nc4 -z zip_6 -r -O collgrid,$NX `ls fielddump.*.001.nc | sort -t . -k 3` 3d.nc
+
+cdo -f nc4 -z zip_6 -r -O collgrid,$NX `ls cape.*.nc | sort -t y -k 2` merged-cape.nc
+
+# can specify a single variable to merge:
+cdo -f nc4 -z zip_6 -r -O collgrid,$NX,thlxy `ls crossxy.0001.*.nc | sort -t y -k 3` merged-crossxy-thl.nc
+
+```
+The files should be ordered so that consecutive tiles are adjacent in X, sort takes care of this.
+cdo doesn't like (output) files where the variables use different grids e.g. mixing velocity and temperature.
+A work-around is to output these variables to different files.
+`-z zip_6` controls compression.
 
 
- 
 ### To do
 * copy the files to the node's local storage before merging. Use /tmp/ ?
 * how many merge jobs can be run at once?
-* consider using cdo again.
+* avoid saving fields we don't need. CAPE contains a lot, we mainly want LWP, TWP, RWP, cloud-top-height.
 
