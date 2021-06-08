@@ -183,6 +183,27 @@ for d in Run_76 Run_77 Run_81 ; do
 done
 ```
 
+## Merging with CDO
+
+Install cdo. Set up a local spack as above.
+```
+. ~/spack/share/spack/setup-env.sh
+spack install cdo
+```
+
+Use cdo:
+```
+. ~/spack/share/spack/setup-env.sh
+spack load cdo
+cdo
+```
+CDO requires that the time dimension has units in the form `seconds since 2020-01-02T00:00:00`.
+DALES by default only gives the unit `s`, and then CDO outputs nonsense time values.
+A simple fix is to add `xyear = 2020` in the `&DOMAIN` namelist - if both xyear and xday are present a proper time unit is written in the netCDF. (There seems to be an off-by-one bug in the date output. Day-of-year starts at 1 for the first day of the year.)
+
+
+
+ 
 ### To do
 * copy the files to the node's local storage before merging. Use /tmp/ ?
 * how many merge jobs can be run at once?
