@@ -193,7 +193,7 @@ Install cdo. Set up a local spack as above.
 . ~/spack/share/spack/setup-env.sh
 spack install cdo
 ```
-So far tested on the login node only, expect it to work on the post-processing nodes too.
+Installation tested on login and compute node. On the compute node, installation took 3.5h - make the interactive job long enough for this to finish.
 
 Use cdo:
 ```
@@ -225,4 +225,21 @@ A work-around is to output these variables to different files.
 * copy the files to the node's local storage before merging. Use /tmp/ ?
 * how many merge jobs can be run at once?
 * avoid saving fields we don't need. CAPE contains a lot, we mainly want LWP, TWP, RWP, cloud-top-height.
+
+## Profiling
+
+There are two profilers, FIPP and FAPP. FAPP is more advanced.
+[Profiling section in manual](https://www.fugaku.r-ccs.riken.jp/doc_root/en/user_guides/lang_1.05/FujitsuCompiler/Profiler/index.html)
+[Profiler manual, pdf](https://www.fugaku.r-ccs.riken.jp/doc_root/en/manuals/tcsds-1.2.31/lang/Tool/j2ul-2568-01enz0.pdf)
+
+### FIPP example
+```
+# run the program to profile with fipp:
+fipp -m 128000 -C -d profiling_data -Icall,cpupa,mpi mpiexec -n $NTOT $DALES $NAMOPTIONS
+# -m sets the amount of memory to reserve for the measurements
+
+# analyse
+fipppx -A -pall -d profiling_data/ > fipp-output.txt
+```
+One can isolate a region of the program for measurement by inserting calls to start/stop functions. If that is not done, the whole program is profiled. No special compiler flags are needed for profiling.
 
