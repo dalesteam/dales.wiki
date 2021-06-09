@@ -226,7 +226,7 @@ A work-around is to output these variables to different files.
 * how many merge jobs can be run at once?
 * avoid saving fields we don't need. CAPE contains a lot, we mainly want LWP, TWP, RWP, cloud-top-height.
 
-## Profiling
+## Profiling & Tuning
 
 There are two profilers, FIPP and FAPP. FAPP is more advanced.
 [Profiling section in manual](https://www.fugaku.r-ccs.riken.jp/doc_root/en/user_guides/lang_1.05/FujitsuCompiler/Profiler/index.html)
@@ -241,5 +241,19 @@ fipp -m 128000 -C -d profiling_data -Icall,cpupa,mpi mpiexec -n $NTOT $DALES $NA
 # analyse
 fipppx -A -pall -d profiling_data/ > fipp-output.txt
 ```
-One can isolate a region of the program for measurement by inserting calls to start/stop functions. If that is not done, the whole program is profiled. No special compiler flags are needed for profiling.
+One can isolate a region of the program for measurement by inserting calls to start/stop functions. If that is not done, the whole program is profiled. No special compiler flags are needed for profiling. I have not managed to get MPI measurements from FIPP.
 
+### Compiler optimization messages
+Add the flag `-Koptmsg=2`. Output is quite verbose.
+
+
+### Automatic OpenMP parallelization
+Add the flag `-Kfast,parallel` to the compiler.
+Reduce the number of processes per node, e.g. `#PJM --mpi max-proc-per-node=8` in the job script.
+Set the number of threads per process in the job script:
+```
+export PARALLEL=6                          # Specify the number of thread
+export OMP_NUM_THREADS=${PARALLEL}         # Specify the number of thread
+```
+
+This seems to work, but is not faster than flat MPI.
