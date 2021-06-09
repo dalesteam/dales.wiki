@@ -120,7 +120,7 @@ llio_transfer ${DALES}
 
 WORK=`pwd -P | sed 's/vol[0-9]*/&_cache/'`
 # get current directory, resolving symlinks. E.g. /vol0004/hp120279/u00892/runs/             
-# use sed to edit volXXXX to colXXXX_cache                            
+# use sed to edit volXXXX to volXXXX_cache                            
 cd $WORK
 
 # make symlinks for RRTMG
