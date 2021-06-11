@@ -65,7 +65,8 @@ module load netcdf4-python/1.2.9-intel-2016b-Python-2.7.12
 ### CDO
 
 Fast but doesn't work with variables on different grids at once, e.g. velocity variables and temperature.
-A solution is to merge a single variable at a time.
+A solution is to merge a single variable at a time. CDO requires that the time dimension has units in the form `seconds since 2020-01-02T00:00:00`. DALES by default only gives the unit `s`, and then CDO outputs nonsense time values.
+A simple fix is to add `xyear = 2020` in the `&DOMAIN` namelist - if both xyear and xday are present a proper time unit is written in the netCDF. (There seems to be an off-by-one bug in the date output. Day-of-year starts at 1 for the first day of the year.)
 
 Needs CDO version  >= 1.8 to avoid problem in collgrid - `cdo collgrid (Abort): Variable name 4 not found!`
 
@@ -76,7 +77,7 @@ module load CDO/1.9.5-intel-2018b
 ```
 
 ```
-NX=`ls surf_xy.x*y000.001.nc | wc -l` 
+NX=`ls cape.x*y000.001.nc | wc -l` 
 cdo -f nc4 -z zip_6 -r -O collgrid,$NX `ls fielddump.*.001.nc | sort -t . -k 3` 3d.nc
 
 # can specify a single variable to merge:
