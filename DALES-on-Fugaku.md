@@ -257,3 +257,15 @@ export OMP_NUM_THREADS=${PARALLEL}         # Specify the number of thread
 ```
 
 This seems to work, but is not faster than flat MPI.
+
+## Debuging in parallel
+GDB seems to work, on an interactive node the --gdbx command can be used like such with a gdb commands file:
+` mpirun -n 1 --gdbx gdb_cmds ../../../build_debug/src/dales4.3 ../namoptions.002`
+
+where the file gdb_cmds contains:
+```
+run
+bt
+quit
+```
+
