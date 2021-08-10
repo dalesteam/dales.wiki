@@ -36,18 +36,29 @@
 * Prefer netCDF output over ASCII (netCDF is standardized, more robust, better
   tools available, easier for others to process).
 
-## Coding patterns *todo*
+* DALES should work with multiple Fortran compilers. gfortran and intel are most
+  used at the moment. Automatic tests with GitHub actions, which verify that the code
+  compiles with multiple compilers are in development.
 
-* MPI indexing, itot, imax
+## Coding patterns
+
+* DALES can be run in parallel using MPI. The domain is split in `nprocx * nprocy` tiles in the horizontal direction.
+Each tile contains `imax * jmax * kmax` grid points. The whole domain contains `itot * jtot * kmax` grid points.
 * index ranges for the 3D fields are `(2:i1, 2:j1, 1:kmax)` for historical reasons.
-  `i1 = imax+1` and `j1 = jmax+1`.
-* ghost cell indexing
-* time variables, float and integer ms
-* the top level file calls module procedures, each procedure keeps track
-  of when it should run, `tnext` 
+  `i1 = imax+1` and `j1 = jmax+1`. 
+* Ghost cells are added at the edges of the 3D fields of each process, and contain values copied from neighboring tiles. `ih` and `jh` are the number of ghost cells in the x and y directions. Generally 1 <= i1,j1 <= 3, depending on the advection schemes used.
+A 3D field including ghost cells is indexed like this: `allocate(thl0 (2-ih:i1+ih,2-jh:j1+jh,k1))`. 
+The "proper" grid points are in the range (2:i1, 2:j1, 1:kmax), and ih or jh ghost cells are added on each side in the horizontal directions.
 * warm starts should be bitwise exact
+* field naming: `thl0` is the thl value at the current (sub)time step,
+  `thlm` is the value at the beginning of the full step, and `thlp` is the tendency
+  calculated for the current time step. 
+
+* the top level file calls procedures for different physical processes and statistics, each procedure keeps track
+  of when it should run, `tnext_...` 
 
 ## Quirks
 
 * the startup order is fragile, be careful if re-ordering
 * Fortran doesn't allow circular module references
+* time is counted both with floating point number of seconds, and integer number of milliseconds.
