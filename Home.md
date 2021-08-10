@@ -2,8 +2,10 @@ Welcome to the DALES wiki!
 
 [[Installation notes]]
 
+[[Guide for new users and developers]]
+
 [[Visualizing and processing output]]
 
-[[Iterative Poisson solver]] 
+[[Alternative Poisson solvers]] 
 
 [[Quirks]] and problems with specific systems or libraries
