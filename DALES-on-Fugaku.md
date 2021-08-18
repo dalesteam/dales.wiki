@@ -184,6 +184,47 @@ for d in Run_76 Run_77 Run_81 ; do
 done
 ```
 
+## Postprocessing (computing cloudmetrics) using python and conda
+Easiest here to bypass spack entirely, since it doesn't contain all the right versions of conda to match the various systems you'll encounter. On login nodes and postprocessing nodes, we need the x86_64 version, on regular compute nodes the aarch64 version. One way to have everything is to install both:
+
+```
+# On login node
+mkdir ~/miniconda3
+cd miniconda3/
+wget https://repo.anaconda.com/miniconda/Miniconda3-py37_4.9.2-Linux-x86_64.sh
+bash Miniconda3-py37_4.9.2-Linux-x86_64.sh -u
+source ~/.bashrc
+conda create -n cloudmetenv python=3.7
+conda activate cloudmetenv
+conda install numpy scipy matplotlib pandas pytables pywavelets scikit-image scikit-learn seaborn spyder tqdm
+
+# For compute node
+mkdir ~/miniconda3-aarch64
+cd miniconda3-aarch64/
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-aarch64.sh
+```
+
+To install on a compute node, run an interactive job:
+```
+pjsub --interact -L "node=1" -L "rscgrp=int" -L "elapse=4:00:00" --sparam wait-time=900 --mpi max-proc-per-node=48
+bash Miniconda3-latest-Linux-aarch64.sh -u
+source ~/.bashrc
+
+conda create -n cloudmetenv python=3.7
+conda activate cloudmetenv
+conda install numpy scipy matplotlib pandas pytables pywavelets scikit-image scikit-learn seaborn tqdm
+```
+This requires turning off the automatic activation of the base conda environment, as it will fail on a login node that's not aarch64:
+```
+conda config --set auto_activate_base false
+```
+The version that's installed the latest is the default to which `conda` commands point. In this case, if you're on an `x86_64` node and would like to run `conda`, you have to manually source it from the right location:
+
+```
+source ~/miniconda3/bin/activate
+```
+From here on, ```conda``` should work normally.
+
 ## Merging with CDO
 
 Merging with cdo is much faster than with the Python script.
