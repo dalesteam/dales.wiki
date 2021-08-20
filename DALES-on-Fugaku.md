@@ -196,7 +196,7 @@ bash Miniconda3-py37_4.9.2-Linux-x86_64.sh -u
 source ~/.bashrc
 conda create -n cloudmetenv python=3.7
 conda activate cloudmetenv
-conda install numpy scipy matplotlib pandas pytables pywavelets scikit-image scikit-learn seaborn spyder tqdm
+conda install numpy scipy matplotlib netcdf4 pandas pytables pywavelets scikit-image scikit-learn seaborn spyder tqdm
 
 # For compute node
 mkdir ~/miniconda3-aarch64
@@ -212,7 +212,7 @@ source ~/.bashrc
 
 conda create -n cloudmetenv python=3.7
 conda activate cloudmetenv
-conda install numpy scipy matplotlib pandas pytables pywavelets scikit-image scikit-learn seaborn tqdm
+conda install numpy scipy matplotlib netcdf4 pandas pytables pywavelets scikit-image scikit-learn seaborn tqdm
 ```
 This requires turning off the automatic activation of the base conda environment, as it will fail on a login node that's not aarch64:
 ```
