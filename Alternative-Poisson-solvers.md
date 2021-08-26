@@ -34,6 +34,8 @@ the velocity field should have zero divergence.
 from the [HYPRE documentation](https://hypre.readthedocs.io/en/latest/)
 
 * "SMG is a particularly robust method."
+    * "For periodic problems, the
+       grid size in periodic dimensions currently must be a power-of-two."
 * "PFMG is not as robust as SMG, but is much more efficient per V-cycle"
 
 ## Notes
