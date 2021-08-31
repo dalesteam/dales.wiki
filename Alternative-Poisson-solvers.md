@@ -39,7 +39,7 @@ from the [HYPRE documentation](https://hypre.readthedocs.io/en/latest/)
 * "PFMG is not as robust as SMG, but is much more efficient per V-cycle"
     * "For periodic problems, users should
        try to set the grid size in periodic dimensions to be as close to a power-of-two as possible. That is, if the grid size
-       in a periodic dimension is given by 𝑁 = 2<sub>𝑚<sub>*𝑀 where 𝑀 is not a power-of-two, then 𝑀 should be as small as
+       in a periodic dimension is given by 𝑁 = 2<sup>𝑚</sup>*𝑀 where 𝑀 is not a power-of-two, then 𝑀 should be as small as
        possible. Large values of 𝑀 will generally result in slower convergence rates."
 
 ## Notes
