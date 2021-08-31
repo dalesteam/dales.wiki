@@ -39,7 +39,7 @@ brew install gcc make cmake open-mpi netcdf git
 
 git clone https://github.com/dalesteam/dales.git
 cd dales
-git checkout 4.3-rc.1
+git checkout 4.3
 mkdir build
 export SYST=gnu-fast
 cd build
@@ -60,6 +60,7 @@ brew install ncview
 sudo apt install git cmake gfortran netcdf-bin libnetcdf-dev libnetcdff-dev libopenmpi-dev libhypre-dev fftw-dev
 # netcdf-bin is included for the ncdump tool, not directly needed
 
+
 git clone https://github.com/dalesteam/dales.git
 cd dales
 mkdir build
@@ -69,7 +70,10 @@ cmake ..
 make -j 4
 ```
 
-
+## Windows
+DALES can be run in Ubuntu using WSL. Install Ubuntu [tutorial](https://ubuntu.com/tutorials/ubuntu-on-windows#1-overview),
+then follow the steps for Ubuntu above.
+Another route is to run DALES in Linux in a virtual machine. A VirtualBox image with DALES pre-installed is available [here](http://www.srderoode.nl/Teaching/LES_course/Dales_4.1.5-2018.ova)  
 
 ## Raspberry Pi 3B / Raspbian
 
