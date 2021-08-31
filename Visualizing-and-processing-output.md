@@ -39,6 +39,7 @@ To save space, consider turning off output of all fields which are not needed. F
 # Viewing the output
 
 * ncview - oldfashioned but quick
+  - OSX: `brew install ncview`, also install [Xquartz](https://www.xquartz.org/index.html)
 * panoply
 * paraview - 3D views possible
 
