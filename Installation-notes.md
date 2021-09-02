@@ -10,7 +10,7 @@ General requirements for installing Dales:
 * make
 * doxygen, dot, latex (optional, for building the documentation)
 * [HYPRE library](https://github.com/hypre-space/hypre) (optional, for iterative Poisson solver)
-* [FFTW library](http://www.fftw.org/) (optional, for higher performance)
+* [FFTW3 library](http://www.fftw.org/) (optional, for higher performance)
 
 # Specific instructions per operating system
 ## Fedora
@@ -57,9 +57,8 @@ brew install ncview
 ```
 ## Ubuntu  (also Ubuntu running in WSL on Windows)
 ```
-sudo apt install git cmake gfortran netcdf-bin libnetcdf-dev libnetcdff-dev libopenmpi-dev libhypre-dev fftw-dev
+sudo apt install git cmake gfortran netcdf-bin libnetcdf-dev libnetcdff-dev libopenmpi-dev libhypre-dev libfftw3-dev
 # netcdf-bin is included for the ncdump tool, not directly needed
-
 
 git clone https://github.com/dalesteam/dales.git
 cd dales
