@@ -53,7 +53,8 @@ Note that brew by default installs gfortran10, which does not work directly with
 Other useful programs:
 ```
 # ncview for viewing netCDF files
-brew install ncview   
+# cdo for processing netCDF data e.g. merging the 2D and 3D output files 
+brew install cdo ncview   
 ```
 ## Ubuntu  (also Ubuntu running in WSL on Windows)
 ```
