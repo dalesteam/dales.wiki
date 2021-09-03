@@ -91,6 +91,12 @@ so that consecutive tiles are adjacent in X.
 One can add the flag -P <n> to use n threads, which may be faster but sometimes leads to crashes in
 the NetCDF or HDF libraries.
 
+#### CDO on OSX
+
+Install cdo with brew: `brew install cdo`.
+Alessandro reports that the $NX construction above doesn't work on OSX (shell-dependent? The $ substitution inserts an extra space). Instead, manually specify the number of tiles in the X direction e.g. `collgrid,4,thlxy` without spaces. 
+
+
 ### Merging scripts bundled with Dales
 
 [dales/utils/](https://github.com/dalesteam/dales/tree/master/utils)
