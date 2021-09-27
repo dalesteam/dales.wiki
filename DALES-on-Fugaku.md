@@ -214,7 +214,13 @@ conda create -n cloudmetenv python=3.7
 conda activate cloudmetenv
 conda install numpy scipy matplotlib netcdf4 pandas pytables pywavelets scikit-image scikit-learn seaborn tqdm
 ```
-This requires turning off the automatic activation of the base conda environment, as it will fail on a login node that's not aarch64:
+It is possible that `conda install` will report (phantom) merge conflicts for some of these packages. While I (Martin) haven't figured out exactly what causes this, I've managed to get around it by installing the offending packages from `conda-forge`, i.e. using:
+
+```
+conda install -c conda-forge netcdf4
+```
+
+Once the environment is set up, this now requires turning off the automatic activation of the base conda environment, as it will fail on a login node that's not aarch64:
 ```
 conda config --set auto_activate_base false
 ```
