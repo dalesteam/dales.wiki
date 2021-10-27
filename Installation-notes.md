@@ -161,6 +161,21 @@ echo hostname `hostname`
 srun $DALES $NAMOPTIONS | tee output.txt
 ```
 
+### Intel toolchain (WIP)
+```
+module load 2021
+module load intel/2021a
+module load FFTW/3.3.9-intel-2021a # optional
+module load CMake/3.20.1-GCCcore-10.3.0
+
+# module load netCDF-Fortran/4.5.3-gompi-2021a
+# no netCDF-Fortran-intel module ? 
+# no Hypre-intel module
+
+# seems compiler must me invoked as mpiifort
+# because mpif90 is gfortran
+```
+
 ## Cartesius
 
 see [Cartesius description](https://userinfo.surfsara.nl/systems/cartesius/description)
