@@ -426,6 +426,7 @@ and load the right modules
 ```
 prgenvswitchto intel
 module load netcdf4/4.4.1
+module load cmake
 ```
 Then proceed as usual (`cmake` & `make`).
 
