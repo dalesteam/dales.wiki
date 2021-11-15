@@ -109,7 +109,8 @@ Notes:
 # Specific machines / clusters
 
 ## Snellius
-(Work in progress by FJ. Compiles OK, running job not tested)
+Tested Nov 2021, 48h RICO test successful.
+[Further tuning for the AMD architecture](https://prace-ri.eu/wp-content/uploads/Best-Practice-Guide_AMD.pdf)
 
 ```
 module load 2021
@@ -128,21 +129,21 @@ make -j 8
 
 job script:
 ```
-#!/bin/bash                                                                                                                              
-# uses 1/4 of a node                                                                                                                     
-#SBATCH --nodes=1                                                                                                                        
-#SBATCH --ntasks=32                                                                                                                      
-#SBATCH --partition=thin                                                                                                                 
-#SBATCH --time=01:00:00                                                                                                                  
+#!/bin/bash
+# uses 1/4 of a node
+#SBATCH --nodes=1
+#SBATCH --ntasks=32
+#SBATCH --partition=thin
+#SBATCH --time=01:00:00
 
-# Other useful SBATCH options                                                                                                            
-# #SBATCH --ntasks-per-node=16                                                                                                           
+# Other useful SBATCH options
+# #SBATCH --ntasks-per-node=16
 
 module load 2021
 module load foss/2021a
 module load netCDF-Fortran/4.5.3-gompi-2021a
 module load CMake/3.20.1-GCCcore-10.3.0
-# module load Hypre/2.21.0-foss-2021a # optional                                                                                         
+# module load Hypre/2.21.0-foss-2021a # optional
 
 NAMOPTIONS=namoptions-144.001
 DALES=/home/janssonf/snellius/build/src/dales4.3
@@ -161,19 +162,36 @@ echo hostname `hostname`
 srun $DALES $NAMOPTIONS | tee output.txt
 ```
 
-### Intel toolchain (WIP)
+### Intel toolchain (WIP, compiles, not tested)
+
+Locally install missing netCDF modules (instructions from https://github.com/microhh/microhh/issues/73):
+```
+module load 2021
+module load eb/4.4.2
+
+# eb -S netcdf  # search for packages
+
+eblocalinstall netCDF-4.8.0-iimpi-2021a.eb
+eblocalinstall netCDF-Fortran-4.5.3-iimpi-2021a.eb
+```
+
 ```
 module load 2021
 module load intel/2021a
 module load FFTW/3.3.9-intel-2021a # optional
 module load CMake/3.20.1-GCCcore-10.3.0
+module load netCDF-Fortran/4.5.3-iimpi-2021a  # locally installed above
+# no Hypre-intel module available in easybuild for 2021a
 
-# module load netCDF-Fortran/4.5.3-gompi-2021a
-# no netCDF-Fortran-intel module ? 
-# no Hypre-intel module
+# Compiler must me invoked as mpiifort because mpif90 is gfortran
+# choosing SYST=lisa-intel which invokes mpiifort and has the optimization option -xHost
 
-# seems compiler must me invoked as mpiifort
-# because mpif90 is gfortran
+mkdir build-intel
+cd build-intel/
+export SYST=lisa-intel
+cmake .. -DUSE_FFTW=True
+make -j 8
+
 ```
 
 ## Cartesius
