@@ -10,9 +10,19 @@ The amount of ram per core is rather small, ~600 MB.
 NetCDF4 seems to require a lot of memory, there is an option in the namelist to switch to NetCDF3, `lclassic = .true.`
 It's probably better to turn off netCDF synchronization, to reduce the amount of disk IO - don't set `lsync = .true.`.
 
+## September 2021 Update
+
+With this update there is a working system-wide spack again. It uses the new tcsds-1.2.33 toolchain.
+The issues with MPI functions not accepting (..) arguments should now be solved, and also the MPI problems from mixing different tcdsc versions.
+
+. /vol0004/apps/oss/spack-v0.16.2/share/spack/setup-env.sh
+spack load netcdf-fortran%fj /bubmb4i
+spack load fftw%fj
 
 
-## Spack setup (one-time)
+
+
+## Spack setup (one-time) (not necessary after Sept 2021 update)
 
 On Fugaku the spack package system is used to manage modules and libraries. We need it for fftw, netcdf and perhaps HYPRE. Currently the system-wide spack installation points to an older language  environment `tcsds-1.2.29`, which doesn't work well with DALES due to MPI problems.
 (/vol0004/apps/oss/spack/etc/spack/packages.yaml refers to lang/tcsds-1.2.29).
