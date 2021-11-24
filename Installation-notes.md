@@ -12,6 +12,29 @@ General requirements for installing Dales:
 * [HYPRE library](https://github.com/hypre-space/hypre) (optional, for iterative Poisson solver)
 * [FFTW3 library](http://www.fftw.org/) (optional, for higher performance)
 
+# Compilation options (upcoming to4.4 branch)
+
+The following optional options can be provided on the CMake command line to control optional features,
+e.g. the FFTW library, the HYPRE library and select between single and double precision.
+
+```
+Produce a debug build. A debug build is much slower than a Release build, but contains more error checking.
+-DCMAKE_BUILD_TYPE=Debug (default Release)
+
+Optional alternative Poisson solvers (since v4.3)
+-DUSE_FFTW=True          (default False)
+-DUSE_HYPRE=True         (default False)
+
+Choose between single and double precision for the main prognostic fields and for the Poisson solver (from v4.4)
+-DPOIS_PRECISION=32      (default 64)
+-DFIELD_PRECISION=32     (default 64)
+```
+
+Note that to use HYPRE or FFTW, the library needs to be enabled at compile time *and* selected at runtime with settings in the &SOLVER section of the namoptions input file. See [[Alternative Poisson solvers]].
+
+`-DPOIS_PRECISION=32` and `-DUSE_HYPRE=True` are not compatible.
+
+
 # Specific instructions per operating system
 ## Fedora
 ```
