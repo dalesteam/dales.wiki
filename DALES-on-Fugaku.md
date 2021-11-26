@@ -15,10 +15,11 @@ It's probably better to turn off netCDF synchronization, to reduce the amount of
 With this update there is a working system-wide spack again. It uses the new tcsds-1.2.33 toolchain.
 The issues with MPI functions not accepting (..) arguments should now be solved, and also the MPI problems from mixing different tcdsc versions.
 
+```
 . /vol0004/apps/oss/spack-v0.16.2/share/spack/setup-env.sh
 spack load netcdf-fortran%fj /bubmb4i
 spack load fftw%fj
-
+```
 
 
 
