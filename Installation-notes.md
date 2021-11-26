@@ -32,7 +32,7 @@ Choose between single and double precision for the main prognostic fields and fo
 
 Note that to use HYPRE or FFTW, the library needs to be enabled at compile time *and* selected at runtime with settings in the &SOLVER section of the namoptions input file. See [[Alternative Poisson solvers]].
 
-`-DPOIS_PRECISION=32` and `-DUSE_HYPRE=True` are not compatible.
+`-DPOIS_PRECISION=32` and `-DUSE_HYPRE=True` can be used together, but HYPRE is 64-bit only, so only use this if it is really what you want.
 
 
 # Specific instructions per operating system
