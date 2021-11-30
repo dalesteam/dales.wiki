@@ -134,6 +134,7 @@ Notes:
 ## Snellius
 Tested Nov 2021, 48h RICO test successful.
 [Further tuning for the AMD architecture](https://prace-ri.eu/wp-content/uploads/Best-Practice-Guide_AMD.pdf)
+also see [this compiler options document](https://developer.amd.com/wordpress/media/2020/04/Compiler%20Options%20Quick%20Ref%20Guide%20for%20AMD%20EPYC%207xx2%20Series%20Processors.pdf)
 
 ```
 module load 2021
