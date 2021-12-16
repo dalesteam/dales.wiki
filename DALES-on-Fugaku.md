@@ -10,6 +10,22 @@ The amount of ram per core is rather small, ~600 MB.
 NetCDF4 seems to require a lot of memory, there is an option in the namelist to switch to NetCDF3, `lclassic = .true.`
 It's probably better to turn off netCDF synchronization, to reduce the amount of disk IO - don't set `lsync = .true.`.
 
+## December 2021 Update
+New spack, new compiler environment. Must explicitly request volumes to be mounted by the compute nodes. We request /vol0004 because Spack is located there. Compiler frtpx (FRT) 4.7.0 20211110 .
+
+Add this to the job script header to request mounting /vol0004 :
+```
+#PJM -x PJM_LLIO_GFSCACHE=/vol0004 
+```
+
+Before compiling DALES, and in the run script before launching DALES:
+```
+. /vol0004/apps/oss/spack-v0.17.0/share/spack/setup-env.sh
+spack load netcdf-fortran%fj
+spack load fftw%fj  
+```
+
+
 ## September 2021 Update
 
 With this update there is a working system-wide spack again. It uses the new tcsds-1.2.33 toolchain.
