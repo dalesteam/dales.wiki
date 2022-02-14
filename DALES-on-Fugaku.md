@@ -261,15 +261,42 @@ From here on, ```conda``` should work normally.
 ## Merging with CDO
 
 Merging with cdo is much faster than with the Python script.
+From version 2.0.4 (released 14 Feb 2022) onward, cdo has improved support for non-geographic grids like the ones we have in DALES.
+Improvements: no longer need to specify NX or list the tiles in the right order, and horizontal coordinate variables (xm, xt, ym, yt) are preserved. Previously these variables were lost.
 
-Install cdo. Set up a local spack as above.
+## Installing cdo with spack on compute node
+(todo: how to get version 2.0.4? wait for new spack or install from source?)
+
+Set up a local spack as above.
 ```
 . ~/spack/share/spack/setup-env.sh
 spack install cdo
 ```
-Installation tested on login and compute node. On the compute node, installation took 3.5h - make the interactive job long enough for this to finish.
+Installation tested on compute node. On the compute node, installation took 3.5h - make the interactive job long enough for this to finish.
+(Jan 2022: cdo installation of spack on login node does not work, see below for installing from source)
 
-Use cdo:
+### Install cdo from source on login node
+
+```
+. /vol0004/apps/oss/spack/share/spack/setup-env.sh
+spack load /eh42puo # netcdf-c@4.3.3.1%gcc@11.2.0 arch=linux-rhel8-cascadelake
+spack load /mutkzkd # hwloc@1.11.13%gcc@8.4.1 arch=linux-rhel8-skylake_avx512
+
+mkdir src
+cd src
+wget https://code.mpimet.mpg.de/attachments/download/26761/cdo-2.0.4.tar.gz
+tar -xzf cdo-2.0.4.tar.gz
+cd cdo-2.0.4
+
+./configure --prefix=${HOME}/OSS/cdo-x86 --with-netcdf=yes CC="gcc" CXX"=g++" F77=gfortran
+make
+# make check
+# FAIL: tsformat.test 8 - chaining set 1 with netCDF4
+make install
+```
+The one test failure is probably due to HDF5 library lacking thread support.
+
+### Use cdo
 ```
 . ~/spack/share/spack/setup-env.sh
 spack load cdo
