@@ -258,6 +258,34 @@ source ~/miniconda3/bin/activate
 ```
 From here on, ```conda``` should work normally.
 
+# Analysis with jupyter notebook
+The graphical forwarding you can get with `ssh -Y` is too slow to be practical, making the use of a graphical IDE (such as Spyder) unpractical. To avoid this, you can run interactive python in iPython notebooks, which can be forwarded to your local computer. To do so, activate your conda environment and run:
+
+```
+login2$ source <path_where_conda_is_installed>/miniconda3/bin/activate # Activate the correct conda, depending on if you are on login/compute node
+(base) login2$ conda activate cloudmetenv # activate the right environment
+(base) login2$ conda install -c anaconda jupyter # installs jupyter and dependencies
+```
+The last line is obviously only necessary the first time you run this. Now fire up a notebook (with port argument indicating which port you'll connect to it with from your local machine):
+
+```
+(cloudmetenv) login2$ jupyter notebook --no-browser --port=8080
+```
+
+And, to get to this, run, on your local machine in a new terminal:
+
+```
+(base) MacBook-Pro-van-Martin:~ martinjanssens$ ssh -N -L localhost:8080:localhost:8080 <fugaku_user>@login2.fugaku.r-ccs.riken.jp
+```
+
+Here, make sure you connect to the same login node that you ran the notebook server in, and that the second port in the above command is the same as that you've opened the server on. Finally, you can access the notebook (make sure you have jupyter installed locally) by navigating to 
+
+```
+localhost:8080
+```
+
+in a browser on the local machine. You may have to enter an access token to do so, which you'll have seen printed to your fugaku terminal after you fired the notebook up.
+
 ## Merging with CDO
 
 Merging with cdo is much faster than with the Python script.
