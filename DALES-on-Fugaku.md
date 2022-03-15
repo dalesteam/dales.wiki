@@ -258,7 +258,7 @@ source ~/miniconda3/bin/activate
 ```
 From here on, ```conda``` should work normally.
 
-# Analysis with jupyter notebook
+## Analysis with jupyter notebook
 The graphical forwarding you can get with `ssh -Y` is too slow to be practical, making the use of a graphical IDE (such as Spyder) unpractical. To avoid this, you can run interactive python in iPython notebooks, which can be forwarded to your local computer. To do so, activate your conda environment and run:
 
 ```
