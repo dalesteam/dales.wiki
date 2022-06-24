@@ -12,7 +12,7 @@ General requirements for installing Dales:
 * [HYPRE library](https://github.com/hypre-space/hypre) (optional, for iterative Poisson solver)
 * [FFTW3 library](http://www.fftw.org/) (optional, for higher performance)
 
-# Compilation options (upcoming to4.4 branch)
+# Compilation options
 
 The following optional options can be provided on the CMake command line to control optional features,
 e.g. the FFTW library, the HYPRE library and select between single and double precision.
