@@ -64,12 +64,38 @@ module load netcdf4-python/1.2.9-intel-2016b-Python-2.7.12
 
 
 ### CDO
+Fast.
 
-Fast but doesn't work with variables on different grids at once, e.g. velocity variables and temperature.
-A solution is to merge a single variable at a time. CDO requires that the time dimension has units in the form `seconds since 2020-01-02T00:00:00`. DALES by default only gives the unit `s`, and then CDO outputs nonsense time values.
+`cdo -f nc4 -z zip_6 -r -O collgrid crossxy.0001.*.nc  crossxy.0001.nc`
+
+*Old versions* (<2.0.4) don't work with variables on different grids at once, e.g. velocity variables and temperature.  A solution is to merge a single variable at a time. Also the tiles must be listed in the correct order, otherwise the result is scrambled. CDO requires that the time dimension has units in the form `seconds since 2020-01-02T00:00:00`. DALES by default only gives the unit `s`, and then CDO outputs nonsense time values.
 A simple fix is to add `xyear = 2020` in the `&DOMAIN` namelist - if both xyear and xday are present a proper time unit is written in the netCDF. (There seems to be an off-by-one bug in the date output. Day-of-year starts at 1 for the first day of the year.)
 
-Needs CDO version  >= 1.8 to avoid problem in collgrid - `cdo collgrid (Abort): Variable name 4 not found!`
+Needs CDO version >= 1.8 to avoid problem in collgrid - `cdo collgrid (Abort): Variable name 4 not found!`
+Needs CDO version >= 2.0.4 to work well with the DALES grids.
+(CDO version >= 2.0.6 will be even better and not loose the Source attribute)
+
+#### Installing CDO on ECMWF-Atos
+Install from source to get a new version.
+```
+cd $PERM
+mkdir src
+cd src
+wget https://code.mpimet.mpg.de/attachments/download/26823/cdo-2.0.5.tar.gz
+
+module load prgenv/gnu
+module load gcc/11.2.0
+module load netcdf4/4.7.4
+
+tar -xzf cdo-2.0.5.tar.gz
+cd cdo-2.0.5/
+./configure --with-netcdf=`nc-config --prefix` --prefix=$PERM/local
+make -j 8
+make install
+```
+
+Run as `$PERM/local/bin/cdo`
+
 
 #### CDO on Cartesius
 ```
