@@ -31,6 +31,55 @@ make -j 8
 Using hyper-threading does not seem beneficial. I got the best results with 128 MPI tasks per node.
 When restarting a run, the init*latest symlinks are not reliably created. Specify the actual file name with a time stamp in namoptions. 
 
+## A job using less than a half node
+not fully tested
+```
+#!/bin/bash                                                                                
+#SBATCH --qos=nf     # nf fractional queue  np parallel queue    np for > 1/2 node         
+#SBATCH -t 24:00:00                                                                        
+#SBATCH -n 24        #total number of tasks, number of nodes calculated automatically      
+#SBATCH -A <your-project-name>                                                                        
+#SBATCH --mem-per-cpu=1G                
+
+
+module load prgenv/gnu
+module load gcc/11.2.0
+module load openmpi
+module load cmake/3.20.2
+module load netcdf4/4.7.4
+module load fftw/3.3.9
+
+DALES=<path-to-your-dales>
+NAMOPTIONS=namoptions.001
+
+srun $DALES $NAMOPTIONS | tee -a output.txt
+```
+
+## A job using one or more full nodes
+not fully tested
+
+```
+#!/bin/bash
+#SBATCH --qos=np     # nf fractional queue  np parallel queue    np for > 1/2 node
+#SBATCH -t 24:00:00
+#SBATCH -n 512        #total number of tasks, number of nodes calculated automatically 
+#SBATCH -A <your-project-name>
+#SBATCH --ntasks-per-node=128        
+
+module load prgenv/gnu
+module load gcc/11.2.0
+module load openmpi
+module load cmake/3.20.2
+module load netcdf4/4.7.4
+module load fftw/3.3.9
+
+DALES=<path-to-your-dales>
+NAMOPTIONS=namoptions.001
+
+srun $DALES $NAMOPTIONS | tee -a output.txt
+```
+
+
 
 # Installing CDO
 
