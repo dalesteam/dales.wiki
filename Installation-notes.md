@@ -131,6 +131,8 @@ Notes:
 
 # Specific machines / clusters
 
+[[Installation on ECMWF Atos]]
+
 ## Snellius
 Tested Nov 2021, 48h RICO test successful.
 [Further tuning for the AMD architecture](https://prace-ri.eu/wp-content/uploads/Best-Practice-Guide_AMD.pdf)
@@ -357,88 +359,6 @@ mpiexec $DALES namoptions.001
 Hyperthreading seems beneficial for Dales.
 
 `mpiexec` by default launches as many MPI tasks as there are slots available. Note that the number of tasks should be compatible with `nprocx`, `nprocy` in the namelist (specify 0 to determine them automatically). Also, `itot` must be divisible by `nprocx`, and `jtot` by `nprocy`.
-
-## ECMWF Atos system 2021-
-
-These steps were tested on the [TEMS](https://confluence.ecmwf.int/display/UDOC/TEMS%3A+Test+and+Early+Migration+System) test system
-in May 2021 using the git branches `v4.3` (current default branch) and `to4.4_Fredrik`.
-
-
-```
-module load prgenv/gnu
-module load openmpi
-module load cmake/3.19.5
-module load netcdf4/4.7.4
-module load fftw/3.3.9
-
-export SYST=gnu-fast
-
-git clone https://github.com/dalesteam/dales.git
-cd dales
-mkdir build
-cd build
-cmake ..  # -DUSE_FFTW=True
-make -j 4
-
-```
-Note: with the optional `-DUSE_FFTW=True`, 
-FFTW is not found automatically. Edit the CMakeLists or set environment variables.
-The lib and include paths can be found with `module show fftw`
-
-Sample job script. Starts dales in the directory where the job was submitted. To run somewhere else, use the `--chdir=` option
-or add a `cd` command in the script.
-
-```
-#!/bin/bash
-#SBATCH --job-name=dales
-#SBATCH --qos=np
-#SBATCH --nodes=1
-#SBATCH --ntasks=128
-#SBATCH --time=24:0:0
-
-# other SBATCH options :
-#  --output=test-mpi.%j.out
-#  --error=test-mpi.%j.out
-#  --chdir=/scratch...
-#  --mem-per-cpu=100
-#  --account=<PROJECT-ID>
-
-# modules here should match what was used during compile
-module load prgenv/gnu
-module load openmpi
-module load cmake/3.19.5
-module load netcdf4/4.7.4
-module load fftw/3.3.9
-
-NAMOPTIONS=namoptions.001
-DALES=$HOME/dales/build/src/dales4
-CASE=`pwd`
-
-echo DALES $DALES
-echo CASE $CASE
-echo hostname `hostname`
-
-# optionally edit nprocx, nprocy in namelist
-#NX=8
-#NY=16
-#sed -i -r "s/nprocx.*=.*/nprocx = $NX/;s/nprocy.*=.*/nprocy = $NY/" $NAMOPTIONS
-
-srun $DALES $NAMOPTIONS | tee output.txt
-```
-
-### Intel compiler on TEMS
-
-```
-module load prgenv/intel
-module load intel-mpi
-module load cmake/3.19.5
-module load netcdf4/4.7.4
-module load fftw/3.3.9
-
-export SYST=lisa-intel
-```
-
-Quick single-node benchmarking shows gnu Fortran being 13% faster. gnu 8.3 (default) and 10.2 (newest) are very similar.
 
 
 
