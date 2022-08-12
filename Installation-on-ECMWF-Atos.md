@@ -79,6 +79,28 @@ NAMOPTIONS=namoptions.001
 srun $DALES $NAMOPTIONS | tee -a output.txt
 ```
 
+## Performing a restart using the latest init files
+
+The following bash script looks for restart files in the current directory.
+If it finds any, it picks the one with the highest time stamp
+and edits the namoptions file to perform a restart with that file name.
+If no restart files are found, it edits namoptions to set `lwarmstart = .false.`.
+
+```
+# find restart file with latest time stamp, if it exists
+STARTFILE=`ls initd*h*mx000y000.001 | tail -n 1`
+
+if [ ! -z "$STARTFILE" ]
+then
+    # edit lwarmstart to true
+    sed -i -r "s/lwarmstart.*=.*/lwarmstart =  .true./" $NAMOPTIONS
+    # edit startfile
+    sed -i -r "s/startfile.*=.*/startfile = \"$STARTFILE\"/" $NAMOPTIONS
+else
+    # edit lwarmstart to false
+    sed -i -r "s/lwarmstart.*=.*/lwarmstart =  .false./" $NAMOPTIONS
+fi
+```
 
 
 # Installing CDO
