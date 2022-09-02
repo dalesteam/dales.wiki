@@ -8,11 +8,16 @@ https://doc.dhpc.tudelft.nl/delftblue/ (requires login)
 (Work in progress 2.9.2022, doesn't quite work yet)
 
 ```
+module unload gcc/10.2.0
 module load 2022r2
 module load openmpi/4.1.1
 module load netcdf-fortran/4.5.3
-module load fftw3/openmpi/gcc/64/3.3.8
+module load intel-mkl
 module load cmake/3.21.4
+
+
+#module load fftw3/openmpi/gcc/64/3.3.8
+
 
 git clone https://github.com/dalesteam/dales
 cd dales
@@ -46,3 +51,15 @@ Error: Assignment to contiguous pointer from non-contiguous target at (1)
        p210_flat,  &       ! array; location of transform k is: in + k * idist
       1
 ```
+
+
+### previous attempt 
+this mixes compilers, fftw3 is not in the 2022r2 environment. Should use intel-mkl instead.
+
+module load 2022r2
+module load openmpi/4.1.1
+module load netcdf-fortran/4.5.3
+module load fftw3/openmpi/gcc/64/3.3.8
+module load cmake/3.21.4
+
+cmake .. -DUSE_FFTW=True -DFFTW_LIB=$FFTWDIR/libfftw3.a -DFFTWF_LIB=$FFTWDIR/libfftw3f.a -DFFTW_INCLUDE_DIR=$FFTWINCLUDE
