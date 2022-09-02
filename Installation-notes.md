@@ -132,97 +132,10 @@ Notes:
 # Specific machines / clusters
 
 [[Installation on ECMWF Atos]]
+
 [[Installation on Snellius]]
 
-## Cartesius
-
-see [Cartesius description](https://userinfo.surfsara.nl/systems/cartesius/description)
-and [Batch usage instructions](https://userinfo.surfsara.nl/systems/cartesius/usage/batch-usage).
-
-### Compilation - GNU Fortran
-```
-git clone https://github.com/dalesteam/dales
-cd dales/
-# git checkout to4.3_Fredrik
-
-mkdir build
-cd build
-
-export SYST=gnu-fast
-module load 2019
-module load netCDF-Fortran/4.4.4-foss-2018b
-module load CMake/3.12.1-GCCcore-7.3.0
-module unload OpenMPI/3.1.1-GCC-7.3.0-2.30
-module load OpenMPI/3.1.4-GCC-7.3.0-2.30
-
-cmake ..
-
-make VERBOSE=1 -j 4
-```
-The reason for replacing the default OpenMPI 3.1.1 with 3.1.4 is that 3.1.1
-contains a bug which caused crashes on Lisa.
-
-To compile with the optional HYPRE library, add/substitute the following:
-```
-module load Hypre/2.14.0-foss-2018b
-cmake .. -DUSE_HYPRE=True -DHYPRE_LIB=/sw/arch/RedHatEnterpriseServer7/EB_production/2019/software/Hypre/2.14.0-foss-2018b/lib/libHYPRE.a
-```
-
-### Compilation - Intel Fortran
-```
-git clone https://github.com/dalesteam/dales
-cd dales/
-# git checkout to4.3_Fredrik
-
-mkdir build
-cd build
-
-export SYST=lisa-intel
-
-module load 2019
-module load CMake
-module load intel/2018b
-module load netCDF-Fortran/4.4.4-intel-2018b
-module load FFTW/3.3.8-intel-2018b    # optional
-module load Hypre/2.14.0-intel-2018b  # optional
-
-
-cmake ..
-# todo: add optional FFTW and HYPRE flags
-
-make VERBOSE=1 -j 4
-```
-
-
-### Job script
-```
-#!/bin/bash
-#SBATCH -t 1:00:00
-#SBATCH -n 16  #total number of tasks, number of nodes calculated automatically 
-
-# Other useful SBATCH options
-# #SBATCH -N 2  #number of nodes 
-# #SBATCH --ntasks-per-node=16
-# #SBATCH --constraint=ivy # Runs only on Ivy Bridge nodes
-# #SBATCH --constraint=haswell # Runs only on Haswell nodes (faster, AVX2)
-
-module load 2019
-module load netCDF-Fortran/4.4.4-foss-2018b
-module load CMake/3.12.1-GCCcore-7.3.0
-module unload OpenMPI/3.1.1-GCC-7.3.0-2.30
-module load OpenMPI/3.1.4-GCC-7.3.0-2.30
-# module load Hypre/2.14.0-foss-2018b
-
-DALES=$HOME/dales/build/src/dales4
-
-# cd somewhere - otherwise runs in same directory as submission
-srun $DALES namoptions-hypre.001
-```
-### Tuning
-
-Note that Cartesius contains both Haswell and Ivy Bridge nodes. Haswell are faster, and
-support AVX2 instructions. To get the full benefit of them, DALES should be compiled
-with AVX2 support, and will then be incompatible with the older node type (request node type in the job script). For consistent benchmarking, one should request a specific node type in the job script.
+[[Installation notes for old systems]]
 
 ## Lisa
 See the [users guide](https://userinfo.surfsara.nl/systems/lisa/user-guide/).
