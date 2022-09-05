@@ -5,19 +5,16 @@
 https://doc.dhpc.tudelft.nl/delftblue/ (requires login)
 
 ## Compiling DALES
-(Work in progress 2.9.2022, doesn't quite work yet)
+(5.9.2022, works without FFTW library)
 
 ```
 module unload gcc/10.2.0
 module load 2022r2
 module load openmpi/4.1.1
 module load netcdf-fortran/4.5.3
-module load intel-mkl
 module load cmake/3.21.4
-
-
-#module load fftw3/openmpi/gcc/64/3.3.8
-
+# for FFTW, not yet used:
+module load intel-mkl
 
 git clone https://github.com/dalesteam/dales
 cd dales
@@ -25,7 +22,7 @@ mkdir build
 cd build
 
 export SYST=gnu-fast
-cmake .. -DUSE_FFTW=True -DFFTW_LIB=$FFTWDIR/libfftw3.a -DFFTWF_LIB=$FFTWDIR/libfftw3f.a -DFFTW_INCLUDE_DIR=$FFTWINCLUDE
+cmake .. 
 make -j 8
 ```
 
@@ -34,32 +31,7 @@ make -j 8
 
 HYPRE is not yet available in the 2022r2 module set (except for the intel compiler)
 
-gfortran 8.5.0 reports an error
-```
-/home/fjansson/dales/src/modfftw.f90:165:34:
+When using FFTW library:
 
-     p210_flat(1:itot*jmax*konx)=> fptr(1:itot*jmax*konx)
-                                  1
-Error: Assignment to contiguous pointer from non-contiguous target at (1)
-/home/fjansson/dales/src/modfftw.f90:167:34:
-
-     p201_flat(1:itot*konx*iony)=> fptr(1:itot*konx*iony)
-                                  1
-Error: Assignment to contiguous pointer from non-contiguous target at (1)
-/home/fjansson/dales/src/modfftw.f90:178:6:
-
-       p210_flat,  &       ! array; location of transform k is: in + k * idist
-      1
-```
-
-
-### previous attempt 
-this mixes compilers, fftw3 is not in the 2022r2 environment. Should use intel-mkl instead.
-
-module load 2022r2
-module load openmpi/4.1.1
-module load netcdf-fortran/4.5.3
-module load fftw3/openmpi/gcc/64/3.3.8
-module load cmake/3.21.4
-
-cmake .. -DUSE_FFTW=True -DFFTW_LIB=$FFTWDIR/libfftw3.a -DFFTWF_LIB=$FFTWDIR/libfftw3f.a -DFFTW_INCLUDE_DIR=$FFTWINCLUDE
+* gfortran 8.5.0 reports an error on contiguous, issue: https://github.com/dalesteam/dales/issues/78
+* `module load fftw3/openmpi/gcc/64/3.3.8` is incompatible with rest of environment. Should use intel-mkl instead, which requires modifying compiler and linker flags. https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl-link-line-advisor.html 
