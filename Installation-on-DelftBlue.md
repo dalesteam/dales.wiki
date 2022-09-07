@@ -1,4 +1,4 @@
-# Instaling DALES on DelftBlue
+# Installing DALES on DelftBlue
 
 ## General system information
 
@@ -13,8 +13,6 @@ module load 2022r2
 module load openmpi/4.1.1
 module load netcdf-fortran/4.5.3
 module load cmake/3.21.4
-# for FFTW, not yet used:
-module load intel-mkl
 
 git clone https://github.com/dalesteam/dales
 cd dales
@@ -26,12 +24,47 @@ cmake ..
 make -j 8
 ```
 
-
 ### Wishes & problems
 
-HYPRE is not yet available in the 2022r2 module set (except for the intel compiler)
+* HYPRE is not yet available in the 2022r2 module set (except for the intel compiler)
 
-When using FFTW library:
+* With the intel compiler, netCDF (and FFTW) are not available.
+
+When using FFTW:
 
 * gfortran 8.5.0 reports an error on contiguous, issue: https://github.com/dalesteam/dales/issues/78
 * `module load fftw3/openmpi/gcc/64/3.3.8` is incompatible with rest of environment. Should use intel-mkl instead, which requires modifying compiler and linker flags. https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl-link-line-advisor.html 
+* intel-mkl provides FFTW compatibility, but only a subset of the functions. The FFTW plan we use is not supported.
+
+#### Trying intel-mkl
+
+compiles but FFTW does not work, our plan is not supported.
+```
+module load intel-mkl
+
+export SYST=gnu-fast-mkl
+cmake .. -DUSE_FFTW=True
+```
+
+changes in CMakeList.txt:
+```
+elseif("$ENV{SYST}" STREQUAL "gnu-fast-mkl")
+  set(USE_MKL True)
+  set(FFTW_INCLUDE_DIR $ENV{MKLROOT}/include/fftw)
+  set(CMAKE_Fortran_COMPILER "mpif90")
+  set(CMAKE_Fortran_FLAGS "-cpp -W -Wall -fdefault-real-8 -fdefault-double-8 -march=native -ffree-line-length-none -std=gnu -Werror=implicit-interface -L$ENV{MKLROOT}/lib/intel64 -Wl,--no-as-needed -lmkl_gf_lp64 -lmkl_sequential -lmkl_core -lpthread -lm -ldl" CACHE STRING "")
+
+  set (CMAKE_Fortran_FLAGS_RELEASE "-funroll-all-loops -fno-f2c -Ofast -g -fbacktrace" CACHE STRING "")
+  set (CMAKE_Fortran_FLAGS_DEBUG   "-finit-real=nan -fbounds-check -fbacktrace -fno-f2c -O0 -g -ffpe-trap=invalid,zero,overflow" CACHE STRING "")
+---------------
+if(USE_FFTW)
+  # Build the FFTW-based Poisson solver
+  if(USE_MKL)
+    #list(APPEND OPTIONAL_LIBS $ENV{MKLROOT}/lib/intel64/libmkl_gf_lp64.a $ENV{M
+KLROOT}/lib/intel64/libmkl_sequential.a $ENV{MKLROOT}/lib/intel64/libmkl_core.a m dl)
+  else()
+    list(APPEND OPTIONAL_LIBS ${FFTW_LIB} ${FFTWF_LIB})
+  endif(USE_MKL)
+  set(opt_flags "${opt_flags} -DUSE_FFTW")
+endif(USE_FFTW)
+```
