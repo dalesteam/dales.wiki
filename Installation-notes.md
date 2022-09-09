@@ -62,7 +62,6 @@ brew install gcc make cmake open-mpi netcdf git
 
 git clone https://github.com/dalesteam/dales.git
 cd dales
-git checkout 4.3
 mkdir build
 export SYST=gnu-fast
 cd build
