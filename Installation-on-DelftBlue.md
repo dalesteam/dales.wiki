@@ -68,3 +68,36 @@ KLROOT}/lib/intel64/libmkl_sequential.a $ENV{MKLROOT}/lib/intel64/libmkl_core.a 
   set(opt_flags "${opt_flags} -DUSE_FFTW")
 endif(USE_FFTW)
 ```
+
+
+## Installing CDO on DelftBlue
+
+This is for installing cdo 2.1.0 by compiling from source.
+
+```
+module load 2022r2
+module load openmpi/4.1.1
+module load netcdf-c/4.8.1
+
+export CC=mpicc
+export CXX=mpicxx
+
+cd /scratch/$USER
+wget https://code.mpimet.mpg.de/attachments/download/27481/cdo-2.1.0.tar.gz
+tar -xzf cdo-2.1.0.tar.gz
+
+cd cdo-2.1.0
+./configure --with-netcdf=`nc-config --prefix` --with-hdf5=/apps/arch/2022r2/software/linux-rhel8-skylake_avx512/gcc-8.5.0/hdf5-1.10.7-wscpmjfq75bppp3geu4xtecw3buxhnke/
+
+make -j 4
+```
+
+the program is now in src/cdo. copy it to your home directory, perhaps ~/bin/cdo
+so it doesn't get deleted from the scratch.
+
+To use later in a new terminal, you may have to load the modules again:
+```
+module load 2022r2
+module load openmpi/4.1.1
+module load netcdf-c/4.8.1
+```
