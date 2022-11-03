@@ -78,6 +78,7 @@ This is for installing cdo 2.1.0 by compiling from source.
 module load 2022r2
 module load openmpi/4.1.1
 module load netcdf-c/4.8.1
+module load hdf5/1.10.7
 
 export CC=mpicc
 export CXX=mpicxx
@@ -106,10 +107,11 @@ export PATH=$PATH:/home/$USER/bin
 now cdo is usable anywhere.
 
 
-To use later in a new terminal, you may have to load the modules again:
+To use later in a new terminal, you *may* have to load the modules again:
 ```
 module load 2022r2
 module load openmpi/4.1.1
 module load netcdf-c/4.8.1
+module load hdf5/1.10.7
 ```
 
