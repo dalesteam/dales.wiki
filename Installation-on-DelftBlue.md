@@ -95,9 +95,21 @@ make -j 4
 the program is now in src/cdo. copy it to your home directory, perhaps ~/bin/cdo
 so it doesn't get deleted from the scratch.
 
+```
+mkdir ~/bin
+cp src/cdo ~/bin/
+
+#add to .bashrc or similar:
+export PATH=$PATH:/home/$USER/bin
+```
+
+now cdo is usable anywhere.
+
+
 To use later in a new terminal, you may have to load the modules again:
 ```
 module load 2022r2
 module load openmpi/4.1.1
 module load netcdf-c/4.8.1
 ```
+
