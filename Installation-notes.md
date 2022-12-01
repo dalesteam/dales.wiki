@@ -57,8 +57,7 @@ Use [brew](https://brew.sh/) to install the dependencies.
 ```
 # first install homebrew
 
-brew install gcc make cmake open-mpi netcdf git 
-# TODO - check which Fortran compiler mpif90 actually uses
+brew install gcc make cmake open-mpi netcdf-fortran git 
 
 git clone https://github.com/dalesteam/dales.git
 cd dales
