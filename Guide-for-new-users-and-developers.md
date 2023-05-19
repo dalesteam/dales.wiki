@@ -1,6 +1,6 @@
 # For new users
 
-* see [[Installation notes]] for instructions for installing DALES on different systems / machines.
+* see [[Installation notes]] for instructions for installing DALES on different systems / machines. Always make sure that required libraries are not only loaded, but also available for use. This means that on supercomputers they shall be loaded with command `module load <NAME>` and on personal computers the location of libraries shall be part of the `$PATH` environment variable. 
 * The compiled program is in general not portable from one machine to another.
   For a new machine, compile again on that machine.
 * see [[Quirks]] for problems with specific systems and versions.
