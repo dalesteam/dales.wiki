@@ -1,6 +1,7 @@
 ## Snellius
 
 ### 2022 toolchain
+```
 module load 2022
 module load foss/2022a
 module load netCDF-Fortran/4.6.0-gompi-2022a
@@ -15,7 +16,7 @@ cmake .. -DUSE_FFTW=True
 # cmake .. -DUSE_FFTW=True -DFIELD_PRECISION=32 -DPOIS_PRECISION=32
 
 make -j 8
-
+```
 
 ### 2021 toolchain
 Tested Nov 2021, 48h RICO test successful.
