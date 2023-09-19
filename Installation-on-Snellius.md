@@ -1,4 +1,23 @@
 ## Snellius
+
+### 2022 toolchain
+module load 2022
+module load foss/2022a
+module load netCDF-Fortran/4.6.0-gompi-2022a
+module load CMake/3.23.1-GCCcore-11.3.0
+# module load Hypre/2.25.0-foss-2022a # optional
+
+mkdir build
+cd build
+export SYST=gnu-fast
+cmake .. -DUSE_FFTW=True
+# or, for single precision:
+# cmake .. -DUSE_FFTW=True -DFIELD_PRECISION=32 -DPOIS_PRECISION=32
+
+make -j 8
+
+
+### 2021 toolchain
 Tested Nov 2021, 48h RICO test successful.
 [Further tuning for the AMD architecture](https://prace-ri.eu/wp-content/uploads/Best-Practice-Guide_AMD.pdf)
 also see [this compiler options document](https://developer.amd.com/wordpress/media/2020/04/Compiler%20Options%20Quick%20Ref%20Guide%20for%20AMD%20EPYC%207xx2%20Series%20Processors.pdf)
