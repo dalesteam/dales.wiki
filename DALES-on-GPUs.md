@@ -92,7 +92,7 @@ solver_id = 200
 /
 ```
 
-You also need to select the fast thermodynamics option introduced in 51f183c11cb04ebf15a719538f987435114c8f4c:
+You also need to select the fast thermodynamics option introduced in 51f183:
 
 ```
 &PHYSICS
