@@ -59,7 +59,9 @@ Save the script above as `netCDF-Fortran-4.6.1-nvompi-2022.07.eb`, then install 
 You can then load it with the `module` command.
 
 ### Compiling DALES
-Execute the following script in the DALES root directory:
+The `nvfortran` compiler can detect your GPU and select the correct compute capability automatically. Of course, you do need to have a GPU available for this to work. If you have access to GPU resources on Snellius, you can login to the [`gcn1` node](https://servicedesk.surf.nl/wiki/display/WIKI/Interactive+development+GPU+node) and compile there. You can also manually set the correct compute capability in `CMakeLists.txt` with the `-gpu` flag. For the Nvidia A100, use `-gpu=cc80`. 
+
+To build the executable, execute the following script in the DALES root directory:
 
 ```bash
 #!/bin/bash
