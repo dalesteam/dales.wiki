@@ -1,7 +1,7 @@
-DALES is currently being ported to GPUs with [OpenACC](https://www.openacc.org/). This page contains some information on the compilation process. Please note that this work is part of an MSc thesis, so a (very) limited subset of the DALES is ported so far. Only the routines used by the BOMEX case are offloaded, and only a single GPU can be used. A collaboration with the eScience Center will start soon to offload more of DALES to GPUs.
+DALES is currently being ported to GPUs with [OpenACC](https://www.openacc.org/) in a collaboration with the Netherlands eScience Center. This page provides some instructions on compiling DALES for GPUs. Keep in mind that only a subset of DALES has been ported so far, so not all cases work.
 
 ## Source code
-The source code of the OpenACC version of DALES can be found [here](https://github.com/CasparJungbacker/dales). The branch `OpenACC` contains a more or less stable version.
+A more or less stable version of the ported code can be found in the branch `OpenACC`.
 
 ## Requirements
 - Nvidia GPU
