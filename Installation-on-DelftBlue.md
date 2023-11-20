@@ -4,6 +4,40 @@
 
 https://doc.dhpc.tudelft.nl/delftblue/ (requires login)
 
+## Compiling DALES (2023, experimental)
+(20.11.2023)
+
+```
+module load 2023r1-gcc11
+module load openmpi/4.1.4
+module load cmake/3.24.3
+module load netcdf-fortran/4.6.0
+module load fftw/3.3.10
+
+git clone https://github.com/dalesteam/dales
+cd dales
+mkdir build
+cd build
+
+export SYST=gnu-fast
+cmake ..  -DUSE_FFTW=True
+
+make -j 8
+```
+
+Single-precision build
+```
+cd dales
+mkdir build-sp
+cd build-sp
+
+export SYST=gnu-fast
+cmake ..  -DUSE_FFTW=True -DFIELD_PRECISION=32 -DPOIS_PRECISION=32
+
+make -j 8
+```
+
+
 ## Compiling DALES
 (5.9.2022, works without FFTW library)
 
