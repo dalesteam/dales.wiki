@@ -58,6 +58,34 @@ cmake ..
 make -j 8
 ```
 
+### Job script
+
+Adapt ntasks according to your case.
+`ntasks = nprocx * nprocy` where `nprocx` and `nprocy` are given in the namelist.
+
+```
+#!/bin/bash
+#SBATCH --job-name="dales"
+#SBATCH --partition=compute
+#SBATCH --account=research-ceg-grs
+#SBATCH --time=01:00:00
+#SBATCH --ntasks=16
+#SBATCH --cpus-per-task=1
+#SBATCH --mem-per-cpu=1G
+
+
+NAMOPTIONS=namoptions.001
+
+module unload gcc/10.2.0
+module load 2022r2
+module load openmpi/4.1.1
+module load netcdf-fortran/4.5.3
+
+DALES=$HOME/dales/build/src/dales4.4
+
+srun $DALES $NAMOPTIONS
+```
+
 ### Wishes & problems
 
 * HYPRE is not yet available in the 2022r2 module set (except for the intel compiler)
