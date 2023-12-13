@@ -82,6 +82,9 @@ brew install cdo ncview
 sudo apt install git cmake gfortran netcdf-bin libnetcdf-dev libnetcdff-dev libopenmpi-dev libhypre-dev libfftw3-dev
 # netcdf-bin is included for the ncdump tool, not directly needed
 
+sudo apt install cdo ncview
+# extra: tools for working with netCDF data
+
 git clone https://github.com/dalesteam/dales.git
 cd dales
 mkdir build
