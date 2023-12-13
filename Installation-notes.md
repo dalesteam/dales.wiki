@@ -57,25 +57,26 @@ Use [brew](https://brew.sh/) to install the dependencies.
 ```
 # first install homebrew
 
-brew install gcc make cmake open-mpi netcdf-fortran git 
+brew install gcc make cmake open-mpi netcdf-fortran git fftw 
 
 git clone https://github.com/dalesteam/dales.git
 cd dales
 mkdir build
 export SYST=gnu-fast
 cd build
-cmake ..
-make
+cmake .. -DUSE_FFTW=True
+make -j 4
 ```
-The DALES executable is now at `dales/build/src/dales4`
+The DALES executable is now at `dales/build/src/dales4.4`
 Note that brew by default installs gfortran10, which does not work directly with DALES versions older than 4.3 (one needs to add -std=legacy to the compiler options).
 
 
 Other useful programs:
 ```
 # ncview for viewing netCDF files
-# cdo for processing netCDF data e.g. merging the 2D and 3D output files 
-brew install cdo ncview   
+# cdo for processing netCDF data e.g. merging the 2D and 3D output files
+# wget for downloading files from the command line  
+brew install cdo ncview wget  
 ```
 ## Ubuntu  (also Ubuntu running in WSL on Windows)
 ```
@@ -90,7 +91,7 @@ cd dales
 mkdir build
 export SYST=gnu-fast
 cd build
-cmake ..
+cmake .. -DUSE_FFTW=True
 make -j 4
 ```
 
@@ -139,58 +140,6 @@ Notes:
 [[Installation on DelftBlue]]
 
 [[Installation notes for old systems]]
-
-## Lisa
-See the [users guide](https://userinfo.surfsara.nl/systems/lisa/user-guide/).
-
-Warning: don't use the 2018b module set - OpenMPI version 3.1.1 which is included there has been
-found to cause crashes. See [[Quirks]]. The module set below is working.
-
-### Compilation
-```
-# -- load modules both for compilation and run script --
-module load pre2019
-module load foss/2017b
-module load netCDF-Fortran/4.4.4-foss-2017b
-module load cmake
-
-
-# -- compile --
-export SYST=gnu-fast  
-# enable aggressive optimization flags, to be added in Dales 4.2
-
-cd dales
-mkdir build
-cd build
-cmake ..
-make
-```
-
-### Job script
-```
-#PBS -lnodes=2:ppn=16:cpu3
-#PBS -lwalltime=2:00:00
-
-module load eb
-module load foss/2017b
-module load netcdf/gnu/4.2.1-gf4.7a
-
-# Path to the Dales program
-DALES=~/dales/build2/src/dales.exe
-EXPERIMENT=~/your_case_directory/
-
-cd $EXPERIMENT
-mpiexec $DALES namoptions.001
-```
-
-`cpu3` in the job script specifies a particular cpu type, see [job requirements](https://userinfo.surfsara.nl/systems/lisa/user-guide/creating-and-running-jobs#requirements). If omitted, the job may run on any available cpu type, which can confuse benchmarking by influencing the performance.
-
-`ppn` is processes per node. The Lisa nodes have 8 cores, with hyperthreading 16 processes per node will fit.
-Hyperthreading seems beneficial for Dales.
-
-`mpiexec` by default launches as many MPI tasks as there are slots available. Note that the number of tasks should be compatible with `nprocx`, `nprocy` in the namelist (specify 0 to determine them automatically). Also, `itot` must be divisible by `nprocx`, and `jtot` by `nprocy`.
-
-
 
 
 ## Eagle cluster - Polish national grid
