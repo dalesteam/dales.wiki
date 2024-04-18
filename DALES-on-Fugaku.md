@@ -1,5 +1,73 @@
 # DALES setup on Fugaku
 
+## 2024
+
+### Compiling
+
+dev branch
+
+```
+git clone https://github.com/dalesteam/dales
+cd dales
+git checkout dev
+git submodule init
+git submodule update
+
+
+. /vol0004/apps/oss/spack/share/spack/setup-env.sh
+spack load netcdf-fortran@4.6.0%fj/mmdtg52
+spack load fftw%fj
+spack load cmake@3.24.3%gcc/wyds2me  # load cmake to avoid the fj cmake loaded by spack
+
+# for some reason this is needed for netcdf-c to find hdf5 libraries
+export LDFLAGS="-lhdf5_hl -lhdf5"
+
+export SYST=FX-Fujitsu
+cmake .. -DUSE_FFTW=True
+make -j 8
+```
+For single precision, substitute the cmake command:
+```
+cmake .. -DUSE_FFTW=True -DFIELD_PRECISION=32 -DPOIS_PRECISION=32
+```
+
+### Job script
+```
+#!/bin/sh
+#PJM -L "node=1"
+#PJM -L "rscgrp=small"
+#PJM -L "elapse=6:00:00"
+#PJM --mpi max-proc-per-node=48
+#PJM -x PJM_LLIO_GFSCACHE=/vol0004:/vol0005
+#PJM -g hp240116
+#PJM -s
+
+# other PJM flags
+# tuning the compute node file system caching behavior
+# --llio localtmp-size=500Mi
+# --llio cn-cache-size=1Gi # default = 128Mb
+# --llio sio-read-cache=on
+
+# do not create empty stdout/stderr files
+export PLE_MPI_STD_EMPTYFILE=off
+
+#load spack modules
+. /vol0004/apps/oss/spack/share/spack/setup-env.sh
+spack load netcdf-fortran@4.6.0%fj/mmdtg52
+spack load fftw%fj
+
+DALES=/path/to/dales
+NAMOPTIONS=namoptions.001
+
+# make sure every compute node has the executable in file-system cache
+# especially recomended for large jobs
+llio_transfer ${DALES}
+
+mpiexec -n $DALES $NAMOPTIONS
+
+```
+
+
 7.6.2021, by Fredrik Jansson
 
 Branch to4.4_fredrik contains a few fixes needed on Fugaku, in particular the compiler settings for cmake.
