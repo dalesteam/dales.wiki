@@ -68,16 +68,41 @@ cmake .. -DUSE_FFTW=True
 make -j 4
 ```
 The DALES executable is now at `dales/build/src/dales4.4`
-Note that brew by default installs gfortran10, which does not work directly with DALES versions older than 4.3 (one needs to add -std=legacy to the compiler options).
+Note that brew by default installs gfortran10 (or newer), which does not work directly with DALES versions older than 4.3 (one needs to add -std=legacy to the compiler options).
+
+### Problem with ld and Anaconda
+
+If the `cmake` step fails with the following message
+```
+ "/usr/local/bin/mpif90"
+  is not able to compile a simple test program.
+...
+    ld: library not found for -ld_classic
+...
+```
+it may be because you have anaconda installed and activated. It changes the PATH so that the wrong ld is found.
+To see if this is the case, run
+```
+$ which ld
+```
+If the result is something like
+```
+/Applications/anaconda3/bin/ld
+```
+then Anaconda is messing with you. Tell it to go away (this lasts only for the terminal where you run this command):
+```
+conda deactivate
+```
 
 
-Other useful programs:
+### Installing other useful programs:
 ```
 # ncview for viewing netCDF files
 # cdo for processing netCDF data e.g. merging the 2D and 3D output files
 # wget for downloading files from the command line  
 brew install cdo ncview wget  
 ```
+
 ## Ubuntu  (also Ubuntu running in WSL on Windows)
 ```
 sudo apt install git cmake gfortran netcdf-bin libnetcdf-dev libnetcdff-dev libopenmpi-dev libhypre-dev libfftw3-dev
