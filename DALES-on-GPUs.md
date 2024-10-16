@@ -1,7 +1,7 @@
 DALES is currently being ported to GPUs with [OpenACC](https://www.openacc.org/) in a collaboration with the Netherlands eScience Center. This page provides some instructions on compiling DALES for GPUs. Keep in mind that only a subset of DALES has been ported so far, so not all cases work.
 
 ## Source code
-A more or less stable version of the ported code can be found in the branch `OpenACC`.
+A more or less stable version of the ported code can be found in the branch `dev`.
 
 ## Requirements
 - Nvidia GPU
