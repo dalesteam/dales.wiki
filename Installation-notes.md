@@ -6,13 +6,52 @@ General requirements for installing Dales:
 * NetCDF
 * MPI
 * a Fortran compiler, e.g. gfortran
-* cmake
+* cmake 
 * make
 * doxygen, dot, latex (optional, for building the documentation)
 * [HYPRE library](https://github.com/hypre-space/hypre) (optional, for iterative Poisson solver)
 * [FFTW3 library](http://www.fftw.org/) (optional, for higher performance)
 
-# Compilation options
+
+# dev branch
+These are instructions for compiling the (experimental) dev branch. For the release (main branch), see below.
+
+```
+git clone https://github.com/dalesteam/dales/  
+cd dales
+git checkout dev
+
+git submodule init
+git submodule update
+
+mkdir build
+cd build
+
+cmake --preset=gnu ..
+
+make -j 8
+```
+
+## Variations
+
+### access GitHub with ssh keys, use this as the first step: 
+```
+git clone git@github.com:dalesteam/dales
+```
+
+### Single precision build
+```
+cmake --preset=gnu -DENABLE_FP32_FIELDS=ON -DENABLE_FP32_POIS=ON ..
+```
+
+### Debug build
+```
+cmake --preset=gnu -DCMAKE_BUILD_TYPE=Debug ..
+```
+
+
+
+# Compilation options (main branch, version 4.4.2, and older)
 
 The following optional options can be provided on the CMake command line to control optional features,
 e.g. the FFTW library, the HYPRE library and select between single and double precision.
