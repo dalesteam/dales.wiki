@@ -16,6 +16,9 @@ General requirements for installing Dales:
 # dev branch
 These are instructions for compiling the (experimental) dev branch. For the release (main branch), see below.
 
+Changes: The SYST variable is no longer used. Settings are picked by CMake based on the compiler.
+The settings for different compilers are in the file `cmake/dales_compile_options.cmake`
+
 ```
 git clone https://github.com/dalesteam/dales/  
 cd dales
@@ -27,7 +30,7 @@ git submodule update
 mkdir build
 cd build
 
-cmake --preset=gnu ..
+cmake ..
 
 make -j 8
 ```
@@ -41,14 +44,45 @@ git clone git@github.com:dalesteam/dales
 
 ### Single precision build
 ```
-cmake --preset=gnu -DENABLE_FP32_FIELDS=ON -DENABLE_FP32_POIS=ON ..
+cmake -DENABLE_FP32_FIELDS=ON -DENABLE_FP32_POIS=ON ..
 ```
 
 ### Debug build
 ```
-cmake --preset=gnu -DCMAKE_BUILD_TYPE=Debug ..
+cmake -DCMAKE_BUILD_TYPE=Debug ..
 ```
 
+### Intel Fortran compiler
+(to be tested)
+```
+FC=ifx cmake -DCMAKE_BUILD_TYPE=Debug ..       # new ifx compiler
+```
+or
+```
+FC=mpiifort cmake -DCMAKE_BUILD_TYPE=Debug ..  # old ifort compiler
+```
+
+### Fugaku
+Tested 2024-11
+```
+module unload lang
+module load lang/tcsds-1.2.38
+
+. /vol0004/apps/oss/spack-v0.21/share/spack/setup-env.sh
+spack load netcdf-fortran@4.6.1%fj
+spack load fftw%fj/tvu5j7p
+spack load cmake@3.27.7%gcc@13.2.0/ylpx52y
+
+export LDFLAGS="-lhdf5_hl -lhdf5"
+FC=mpifrtpx CC=mpifccpx cmake ..
+```
+
+Note: system cmake is too old, need to load cmake from spack.
+
+### See what compiler flags are applied
+```
+make VERBOSE=1 -j 8
+``
 
 
 # Compilation options (main branch, version 4.4.2, and older)
