@@ -82,7 +82,7 @@ Note: system cmake is too old, need to load cmake from spack.
 ### See what compiler flags are applied
 ```
 make VERBOSE=1 -j 8
-``
+```
 
 
 # Compilation options (main branch, version 4.4.2, and older)
