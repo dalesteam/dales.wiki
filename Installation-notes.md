@@ -55,11 +55,11 @@ cmake -DCMAKE_BUILD_TYPE=Debug ..
 ### Intel Fortran compiler
 (to be tested)
 ```
-FC=ifx cmake -DCMAKE_BUILD_TYPE=Debug ..       # new ifx compiler
+FC=ifx cmake  ..       # new ifx compiler
 ```
 or
 ```
-FC=mpiifort cmake -DCMAKE_BUILD_TYPE=Debug ..  # old ifort compiler
+FC=mpiifort cmake  ..  # old ifort compiler
 ```
 
 ### Fugaku
