@@ -295,3 +295,9 @@ make
 # cd to the case directory
 ~/dales/build/src/dales4 namoptions.001 
 ```
+When using the latest version of the development branch, cmake puts dales in the binary folder:
+```
+# load the same modules
+# cd to the case directory
+~/dales/build/bin/dales namoptions.001 
+```
