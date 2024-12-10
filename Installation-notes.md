@@ -35,6 +35,8 @@ cmake ..
 make -j 8
 ```
 
+The DALES executable will be located under `build/bin`
+
 ## Variations
 
 ### access GitHub with ssh keys, use this as the first step: 
