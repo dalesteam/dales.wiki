@@ -1,6 +1,18 @@
 
 A collection of problems or unexpected behaviour. Pure bugs in DALES should be filed as github issues instead.
 
+## Various netCDF errors
+these are often caused by netCDF files from a previous run being left in the case directory.
+In particular if the domain or tile size has been changed since the previous run, it's best to delete any old netcdf output.
+Also if DALES crashed, the netCDF files may be left in an unusable state.
+
+## STOP FFTW plan creation failed
+
+This error message is generally caused by linking to the Intel MKL library instead of FFTW.
+MKL pretends to be compatible but is not, in particular it does not support the advanced plan creation interface used in DALES. 
+To see the libraries linked to your DALES program, run `ldd path/to/your/dales`, and look for mkl libraries being mentioned.
+The CMake files supplied with DALES should discourage the use of MKL as an FFTW substitute by default (from version 5.0 on).
+
 ## Internal compiler error with ifort 19.0.5.281 20190815
 30.7.2020, FJ. On SuperMUC, when compiling with SYST=lisa-intel.
 Compiling modheterostats.f90 causes an internal compiler error.
@@ -42,7 +54,7 @@ Using a newer cmake solves this issue.
 
 ## Odd domain size and Poisson solver
 
-The FFT Poisson solver may not be correct if the domain size is odd.
+The (old-built-in) FFT Poisson solver may not be correct if the domain size is odd.
 With odd sizes, there is a different element ordering in the output of the FFT,
 and the code seems to not take this into account.
 Test on the rico case, divergence diagnostics:
@@ -52,3 +64,5 @@ divmax, divtot =    3.70E-17   2.28E-11 (rico, 144x144)
 divmax for odd sizes is significantly larger, which is a sign that the solution is less accurate.
 For now, odd domain sizes are not recommended. For future alternative Poisson solvers,
 we will aim to handle odd sizes correctly, rather than reproducing the current behavior.
+
+This problem should not be present for the FFTW-based solver, which is the default from DALES 5.0 on.
