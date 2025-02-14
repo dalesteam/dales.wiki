@@ -13,23 +13,27 @@ git checkout dev
 git submodule init
 git submodule update
 
+# 2024 April - spack v0.21 and the matching tcsds-1.2.38 compiler
+module unload lang
+module load lang/tcsds-1.2.38
+. /vol0004/apps/oss/spack-v0.21/share/spack/setup-env.sh
+spack load netcdf-fortran@4.6.1%fj
+spack load fftw%fj/tvu5j7p
+spack load cmake@3.27.7%gcc@13.2.0/ylpx52y
 
-. /vol0004/apps/oss/spack/share/spack/setup-env.sh
-spack load netcdf-fortran@4.6.0%fj/mmdtg52
-spack load fftw%fj
-spack load cmake@3.24.3%gcc/wyds2me  # load cmake to avoid the fj cmake loaded by spack
-
-# for some reason this is needed for netcdf-c to find hdf5 libraries
 export LDFLAGS="-lhdf5_hl -lhdf5"
 
-export SYST=FX-Fujitsu
-cmake .. -DUSE_FFTW=True
-make -j 8
+mkdir build
+cd build
+
+FC=mpifrtpx CC=mpifccpx cmake .. -DENABLE_FP32_FIELDS=ON -DENABLE_FP32_POIS=ON 
+
+make -j 4 2>&1 | tee compilation-log.txt
 ```
-For single precision, substitute the cmake command:
-```
-cmake .. -DUSE_FFTW=True -DFIELD_PRECISION=32 -DPOIS_PRECISION=32
-```
+
+`-DENABLE_FP32_FIELDS=ON` and `-DENABLE_FP32_POIS=ON` are optional, for single precision.
+
+
 
 ### Job script
 ```
@@ -66,6 +70,16 @@ llio_transfer ${DALES}
 mpiexec -n $DALES $NAMOPTIONS
 
 ```
+
+For specific numbers of nodes and limited times, there are special queues which can be faster.
+```
+small    time <= 72h  <= 384 nodes
+small-s1 <= 1h  nodes in multiple of 12
+small-s2 <= 72h nodes in multiple of 12
+small-s3 <= 72h 1 node
+small-s5 <= 1h  1 node
+```
+
 
 
 7.6.2021, by Fredrik Jansson
