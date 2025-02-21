@@ -8,6 +8,12 @@ module load netCDF-Fortran/4.6.0-gompi-2022a
 module load CMake/3.23.1-GCCcore-11.3.0
 # module load Hypre/2.25.0-foss-2022a # optional
 
+git clone https://github.com/dalesteam/dales/  
+cd dales
+
+# optionally check out a different branch here
+# git checkout ...
+
 mkdir build
 cd build
 export SYST=gnu-fast
