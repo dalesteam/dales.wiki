@@ -15,11 +15,22 @@ The DALES source code is managed with git, and is maintained on GitHub: https://
 The main repository is available at https://github.com/dalesteam/dales .
 Additionally the releases are archived on Zenodo, with [DOI 10.5281/zenodo.3759192](https://doi.org/10.5281/zenodo.3759192).
 
+### Branches and development procedure
+
+Releases have so far been made after consensus is reached among core developers. We are moving towards a development practice with a development branch `dev`, into which changes are introduced with pull requests. As a guideline, pull requests should be approved by another developer before merging into `dev`.
+
+`main` is the latest release
+`dev` is the development version
+
+
+
 ## User documentation 
 
 * [User manual](https://github.com/dalesteam/dales/blob/master/utils/doc/input/dales-manual.pdf)
 * Documentation of the configuration options [Namoptions.pdf](https://github.com/dalesteam/dales/blob/master/utils/doc/input/Namoptions.pdf)
 * [readme.pdf](https://github.com/dalesteam/dales/blob/master/utils/doc/input/readme.pdf)
+
+* A new HTML manual is being prepared at https://dalesteam.github.io/dalesdocs/intro.html, targeting the next release.
 
 ## Software licencing and compatibility
 
@@ -52,6 +63,7 @@ Additionally the following Wiki pages are relevant:
 ## Testing
 
 GitHub actions are used to verify that new commits can be compiled with different combinations of compilers and compilation options.
+There are also actions for running small cases in debug mode, and checking that the model does not crash.
 
 The DALES repository contains a number of cases in the `cases/` directory. These can be used to test that a new version is running correctly.
 Two basic and well-studied cases are BOMEX and RICO. BOMEX tests the model core. RICO adds precipitation. 
@@ -75,4 +87,5 @@ can be considered.
 ## Packaging
 
 Currently only source code is distributed, users compile it themselves on their own systems.
-
+This has the advantage that the compiler options and target architecture can be tuned to the specific machine DALES will be run on. 
+For example targeting the correct AVX version for the system can give a significant performance gain.
