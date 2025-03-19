@@ -178,6 +178,14 @@ conda deactivate
 brew install cdo ncview wget  
 ```
 
+For ncview, one also needs [XQuartz](https://www.xquartz.org/index.html)
+which can be installed with
+```
+brew install --cask xquartz
+```
+This needs administrator rights.
+
+
 ## Ubuntu  (also Ubuntu running in WSL on Windows)
 ```
 sudo apt install git cmake gfortran netcdf-bin libnetcdf-dev libnetcdff-dev libopenmpi-dev libhypre-dev libfftw3-dev
