@@ -4,6 +4,22 @@
 
 https://doc.dhpc.tudelft.nl/delftblue/ (requires login)
 
+## Compiling DALES for GPU's (2025)
+(04.09.2025)
+
+### Compiling NetCDF-Fortran
+
+```
+module load nvhpc/23.5
+module load netcdf-c/4.9.2
+module load cmake/3.27.7
+
+git clone https://github.com/unidata/netcdf-fortran
+cd netcdf-fortran
+FC=nvfortran ./configure --prefix=/home/<your-username> --enable-static
+make install
+```
+
 ## Compiling DALES (2023, experimental)
 (20.11.2023)
 
