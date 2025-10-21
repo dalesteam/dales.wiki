@@ -276,6 +276,32 @@ make -j 4
 ```
 
 ## TU Delft VR Lab system
+(tested Oct 2025)
+
+See the [VR-lab documentation](https://docs.vrlab.tudelft.nl/vrlab-user-doc/dales/)
+
+### Compiling the *dev* branch on the *new* VR-lab system
+```
+ssh bastion
+ssh login03
+module load dales.rc4
+module load cmake fftw netcdf-fortran
+
+git clone https://github.com/dalesteam/dales
+cd dales
+git checkout dev
+git submodule init
+git submodule update
+
+mkdir build
+cd build
+cmake .. 
+make -j 8
+```
+The executable will be located at `build/bin/dales`.
+
+
+## TU Delft OLD VR Lab system
 
 Tested in May 2020.
 
