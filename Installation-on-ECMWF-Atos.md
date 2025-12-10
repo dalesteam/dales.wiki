@@ -1,5 +1,32 @@
 # Installing DALES
 
+## for dev branch and 5.0
+
+```
+module load prgenv/expert
+module load gcc/15.2.0
+module load openmpi/4.1.7.1.7:gnu:15.2
+module load netcdf4/4.9.3:gnu:15.2
+module load netcdf4/4.9.3:gnu:15.2
+module load cmake/4.0.2
+
+# set FC, otherwise cmake picks system's f95                                                                                                                                                                      
+export FC=mpif90
+
+cd dales
+git checkout dev
+mkdir build
+cd build
+
+cmake ..
+
+make -j 8
+
+```
+
+
+## for DALES 4.x
+
 The default gnu compiler version is 8.3, this recipe uses the newer 11.2.0.
 Optionally, to use faster but potentially less accurate single-precision floating point numbers, add 
 `-DPOIS_PRECISION=32 -DFIELD_PRECISION=32` on the cmake command line below. 
