@@ -75,6 +75,22 @@ Needs CDO version >= 1.8 to avoid problem in collgrid - `cdo collgrid (Abort): V
 Needs CDO version >= 2.0.4 to work well with the DALES grids.
 (CDO version >= 2.0.6 will be even better and not loose the Source attribute)
 
+
+#### Merging selected variables
+
+**cdo version >= 2.5**
+```
+cdo -f nc4 -z zip_3 -r -O collgrid,name=lwp ???/cape*nc cape-lwp.nc
+```
+
+**cdo version < 2.5**
+```
+cdo -f nc4 -z zip_3 -r -O collgrid,lwp ???/cape*nc cape-lwp.nc
+```
+where the `???` are useful if the option to output every row of tiles to its own subdirectory (000, 001, ...)
+is enabled.
+
+
 #### Installing CDO on ECMWF-Atos
 Install from source to get a new version.
 ```
