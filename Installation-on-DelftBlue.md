@@ -13,6 +13,10 @@ module load nvhpc/25.7
 module load netcdf-c/4.9.2
 module load cmake/3.30.5 
 module load hdf5/1.14.3
+
+git clone https://github.com/unidata/netcdf-fortran
+cd netcdf-fortran
+
 cmake .. -DCMAKE_INSTALL_PREFIX=$HOME
 make -j 4
 make install
