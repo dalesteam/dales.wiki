@@ -4,8 +4,13 @@
 
 https://doc.dhpc.tudelft.nl/delftblue/ (requires login)
 
+## Compiling DALES for GPU's (2026)
+
+
+
 ## Compiling DALES for GPU's (2025)
-(04.09.2025)
+
+Tested 04.09.2025, broken Feb 2026, netcdf-fortran doesn't have configure
 
 ### Compiling NetCDF-Fortran
 
